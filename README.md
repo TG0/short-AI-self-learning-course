@@ -2,6 +2,11 @@
 
 An interactive course that teaches beginners how to build real software by directing an AI — step by step, with professional habits from day one.
 
+This course is designed for people who are completely new to AI. No prior
+coding experience is needed, and the course does not require you to view or
+write any code. The AI handles the technical work while you direct the project
+and make the important choices.
+
 ## What is this?
 
 This project contains a guided course delivered as an interactive slideshow (`index.html`). The student works through the slides in the browser while chatting with an AI assistant. The AI acts as the teacher: it explains, implements, and reviews — but the student makes the decisions.
@@ -20,7 +25,11 @@ A small personal notes web app called **"Daily Notes"**:
 
 ## How to start the course
 
-Open `index.html` in your browser. That's it.
+Before you begin, make sure you have an AI assistant installed on your computer
+and open a **new, empty folder** for your Daily Notes project (separate from
+this course folder).
+
+Then open `index.html` in your browser. That's it.
 
 ## What the student learns
 

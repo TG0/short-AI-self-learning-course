@@ -151,6 +151,24 @@
       background: #fef2f2;
       border-left-color: #dc2626;
     }
+    .deeper-box {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+    .deeper-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #334155;
+    }
+    .deeper-box p {
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
 
     /* ── AI Prompt box ── */
     .prompt-box {
@@ -286,7 +304,7 @@
     </div>
 
     <div class="section explanation">
-      <p>In this course, you'll build a small web app with help from an AI. You don't need coding experience. You'll learn how to explain what you want, check the result, and ask for changes when needed.</p>
+      <p>In this course, you'll build a small web app (you'll run in your own PC) with help from an AI. You don't need coding experience. You'll learn how to explain what you want, check the result, and ask for changes when needed.</p>
 
       <p><strong>The course works like this:</strong></p>
       <ul>
@@ -298,6 +316,14 @@
 
       <p>The app you'll build is called <strong>Daily Notes</strong> — a simple personal
       notes app. You'll write notes, see them all, and delete them.</p>
+
+      <div class="note-box">
+        📌 <strong>Before you start:</strong> This course assumes you already have an AI assistant installed on your computer. Open a <strong>new, empty folder</strong> for your Daily Notes project.
+      </div>
+
+      <div class="note-box">
+        💡 <strong>Good to know:</strong> Your AI assistant may sometimes ask your permission before running a command or installing a tool — that's normal. If you ever see an error or something doesn't work, just copy-paste the error message or describe what happened in the chat, and the AI will help fix it.
+      </div>
 
     </div>
 
@@ -341,31 +367,22 @@ I'll send you a ready-made message for each task. Please wait for my first task.
       <p>You'll learn how to:</p>
       <ul>
         <li>Describe what you want clearly enough that an AI can build it</li>
-        <li>Plan a project before writing any code</li>
-        <li>Add one thing at a time, then try it out</li>
+        <li>Add one thing (app feature) at a time, then try it out</li>
         <li>Keep your work organised and saved</li>
-        <li>Ask the AI to build and check the app, and keep your work saved</li>
+        <li>Set up a guide so the AI automatically adds and runs checks after each new feature</li>
       </ul>
 
-      <p>The AI handles the coding and technical setup. You decide what the app should do and check the result. You can ask for an explanation whenever you want.</p>
+      <p>The AI handles the coding and technical setup. You decide what the app should do and check the result. You can ask the AI for an explanation whenever you want.</p>
       
       <div class="note-box">
-        📌 <strong>For beginners:</strong> You don't need a technical background to take this course.
+        📌 <strong>For beginners:</strong> This course uses the Python programming language, but you don't need a technical background or coding experience. The AI writes the code; you guide it and check the result.
       </div>
 
       <div class="note-box note-box-red">
-        <strong>This course does not teach you to write an app from scratch or explain every behind-the-scenes detail. You'll learn how to guide the AI and understand what it builds at a high level.</strong>
+        <strong>This course does not teach you to manually write an app from scratch or explain every behind-the-scenes detail. You'll learn how to guide the AI and understand what it builds at a high level.</strong>
       </div>
 
 
-    </div>
-
-    <div class="section">
-      <div class="section-label">✅ Done when…</div>
-      <ul class="checklist" id="checklist-1">
-        <li><input type="checkbox" id="c1-1"><label for="c1-1">I understand what this course will (and won't) teach me</label></li>
-        <li><input type="checkbox" id="c1-2"><label for="c1-2">I'm ready to start</label></li>
-      </ul>
     </div>
 
     <div class="closing-box">
@@ -385,24 +402,25 @@ I'll send you a ready-made message for each task. Please wait for my first task.
     </div>
 
     <div class="section explanation">
-      <p>Before we set anything up, it helps to understand <em>why</em> we're using GitHub(.com).</p>
+      <p>Before we set anything up, it helps to understand <em>why</em> we're using GitHub (<a href="https://github.com/" target="_blank">https://github.com/</a>)</p>
 
-      <p>Imagine you're writing a long document. You save it. Then you change something. Then you save again. But now you can't get the old version back.</p>
+      <p>Imagine you're writing a long document. You save it. Then you change something.
+        Then you save again. But now you can't get the old version back. Also your hard drive could fail and you'd lose everything.</p>
 
       <p>When you save a change to GitHub, it keeps a record of your project. You can look at an earlier saved version, and you'll have an online copy if something happens to your computer.</p>
 
       <p>A few terms you'll hear:</p>
       <ul>
         <li><strong>Repository (repo)</strong> — a project folder on GitHub. Like a Google Drive folder, but for code.</li>
-        <li><strong>Commit</strong> — a named snapshot. "Here's what the project looks like right now". As you make changes in your project, you create new commits to save those changes.</li>
-        <li><strong>Push</strong> — sending your commits from your computer up to GitHub(.com).</li>
+        <li><strong>Commit</strong> — a named snapshot. "Here's what the project looks like right now". As you make changes in your project, you create new commits for each change to save those changes.</li>
+        <li><strong>Push</strong> — sending your commits from your computer up to GitHub.</li>
       </ul>
 
       <div class="note-box">
-        💡 In this course, the AI saves each change after you've tried it and agreed. You won't need to type special instructions to save your work.
+        💡 In this course, the AI saves each change after you've tried it and agreed. You won't need to type special instructions to save your work to Github.
       </div>
       <div class="note-box">
-        💡 GitHub offers a free plan for personal projects. We'll use it to keep a copy of your app online.
+        💡 GitHub offers a free plan for individuals and organisations. We'll use it to keep a copy of your app in a safe place outside of your computer.
       </div>
     </div>
 
@@ -427,7 +445,7 @@ I'll send you a ready-made message for each task. Please wait for my first task.
     <div class="slide-header">
       <span class="slide-emoji">🐙</span>
       <h1 class="slide-title">GitHub Setup</h1>
-      <p class="slide-concept">A place to keep an online copy of your project.</p>
+      <p class="slide-concept">A place to keep an online copy of your project's files.</p>
     </div>
 
     <div class="section explanation">
@@ -445,6 +463,10 @@ I'll send you a ready-made message for each task. Please wait for my first task.
       </ol>
 
       <p>Then paste the URL into the AI chat using the prompt below.</p>
+
+      <div class="note-box">
+        💡 <strong>Private repository</strong> means only you can see your project on GitHub. When the AI connects your computer to GitHub, you may be asked to sign in or approve access — that's normal.
+      </div>
     </div>
 
     <div class="section">
@@ -454,8 +476,8 @@ I'll send you a ready-made message for each task. Please wait for my first task.
         <pre>I've created an online project folder on GitHub. Here's its address:
 [PASTE YOUR URL HERE]
 
-Please connect the project files on this computer to it. Don't upload anything
-to GitHub yet. Briefly explain what you're doing as you go.</pre>
+Please connect the project files on this computer to it. Don't upload any files
+from this computer to GitHub yet. Briefly explain what you're doing as you go.</pre>
       </div>
     </div>
 
@@ -463,7 +485,7 @@ to GitHub yet. Briefly explain what you're doing as you go.</pre>
       <div class="section-label">✅ Done when…</div>
       <ul class="checklist" id="checklist-3">
         <li><input type="checkbox" id="c3-1"><label for="c3-1">I have a GitHub account</label></li>
-        <li><input type="checkbox" id="c3-2"><label for="c3-2">Repository <code>daily-notes</code> created on GitHub</label></li>
+        <li><input type="checkbox" id="c3-2"><label for="c3-2">I created the <code>daily-notes</code> repository on GitHub</label></li>
         <li><input type="checkbox" id="c3-3"><label for="c3-3">I pasted the URL into the AI chat</label></li>
         <li><input type="checkbox" id="c3-4"><label for="c3-4">The AI confirmed this project is connected to GitHub</label></li>
       </ul>
@@ -493,6 +515,18 @@ to GitHub yet. Briefly explain what you're doing as you go.</pre>
       <p>We'll use <strong>Flask</strong>, a tool that helps the app respond when you use it. The AI will set it up for you.</p>
 
       <p>You don't need to know how the setup works. Just ask the AI to prepare it and explain the idea in simple language.</p>
+
+      <div class="note-box">
+        💡 <strong>Why a separate set of tools?</strong> Think of it as giving this project its own toolbox, so the tools used here don't get mixed up with other projects on your computer.
+      </div>
+
+      <details class="deeper-box">
+        <summary>Want deeper knowledge? Flask, backend, and frontend (Optional)</summary>
+        <p><strong>Flask</strong> is a tool for the Python programming language used to build the <strong>backend</strong> of a web app.</p>
+        <p>The <strong>backend</strong> runs behind the scenes and serves the web page to your browser.</p>
+        <p>The <strong>frontend</strong> is the code that runs directly in your browser, not in the backend. It handles what you see on the screen and how the page responds when you click or type.</p>
+        <p><strong>Example:</strong> When you click <strong>Save</strong> on a web page, the frontend sends the data to the backend, the backend saves it, and then replies back to the frontend that it's done.</p>
+      </details>
     </div>
 
     <div class="section">
@@ -501,8 +535,7 @@ to GitHub yet. Briefly explain what you're doing as you go.</pre>
         <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
         <pre>Let's get the project ready so we can start building the app.
 Please set it up to use Flask, the tool this course chose for the app.
-Give this project its own separate set of tools, so they don't get mixed up
-with other projects.
+Give this python project its own separate set of tools, so they don't get mixed up with other projects.
 In simple language, explain what this separate setup is for.</pre>
       </div>
     </div>
@@ -539,10 +572,14 @@ In simple language, explain what this separate setup is for.</pre>
         <li><strong>decisions.md</strong> — a record of <em>why</em> we made certain choices</li>
       </ul>
 
-      <p>These files make it easier to see what's done and why choices were made, especially when you return to the project or start a new AI chat.</p>
+      <p>These files make it easier to see what's done and why choices were made, especially when you return to the project or start a new AI chat/session.</p>
 
       <div class="note-box">
-        * <strong>A session</strong> is the individual chat conversation you start when you open a new chat. The AI does not automatically remember anything discussed in a previous session.
+        💡 <strong>What does <code>.md</code> mean?</strong> Files ending in <code>.md</code> are just plain text note files (Markdown). Both you and the AI can read and update them easily.
+      </div>
+
+      <div class="note-box">
+        💡 <strong>AI Chat/session</strong> is the individual chat conversation you start when you open a new chat. The AI does not automatically remember anything discussed in a previous session.
       </div>
 
       <p>You'll also choose whether to use <strong>English</strong> or <strong>Finnish</strong>
@@ -557,10 +594,8 @@ In simple language, explain what this separate setup is for.</pre>
         <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
         <pre>Let's make a simple plan for our app.
 Please create two files in the project folder:
-1. progress.md — a checklist of what the app should let me do
-2. decisions.md — a record of the choices made for the app and why. Use the
-   tools already chosen for this course: Python, Flask, and SQLite. You don't
-   need to understand these names; they are behind-the-scenes choices.
+1. progress.md — a log file explaining what has been done in the project so far
+2. decisions.md — a record of the choices made for the app and why. Write in it the tools already chosen for this course: Python, Flask, and SQLite.
 
 Use [ENGLISH / FINNISH — choose one] for the words shown in the app and the
 explanations you leave in the project files. Please record my choice in
@@ -595,25 +630,21 @@ Ask me before saving these files to GitHub.</pre>
     </div>
 
     <div class="section explanation">
-      <p>Before building the app, we'll create a <strong>project skill</strong>: a saved guide that future AI chats can follow when helping with this project.</p>
-
-      <div class="note-box">
-        💡 <strong>What is a skill?</strong> It's a saved guide for your AI tool. It helps future chats understand what the project is and how to help with it.
-      </div>
+      <p>Before building the app, we'll create a <strong>project skill</strong>: a saved guide that future AI chats can follow when implementing this project further.</p>
     </div>
 
     <div class="section">
       <div class="section-label">💬 Ask your AI to create the skill</div>
       <div class="prompt-box">
         <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>Please create a saved guide for future AI chats about this project.
+        <pre>Please create a SKILL.md for future AI chats about this project.
 Make sure the AI uses it whenever it helps with the project.
 
-Check which AI tool and agent are being used now. Save the guide in the format
+Check which AI assistant is being used now. Save the guide in the format
 and location supported by that tool, so it is automatically available in
 future AI sessions. Do not ask me to choose a folder or type a file path.
 Verify that the guide will be discovered automatically and use a different
-agent-specific location if the tool requires one.
+tool-specific location if the tool requires one.
 
 The guide should say that:
 - this project is for someone new to making apps
@@ -622,9 +653,9 @@ The guide should say that:
 - the AI should do the coding; I should not have to write code myself
 - choices already recorded in decisions.md should be followed
 - progress.md should be checked before work and updated when work is finished
-- when a change is ready, give me simple steps to try it in the app, then wait
-  for me to say whether it works
-- before saving any changes to GitHub, ask me to review and approve them
+- right after building a new feature, automatically add and run automatic checks (module tests) for it and confirm they pass
+- when a change is ready, give me simple steps to try it in the app, then wait for me to say whether it works
+- always suggest saving a ready feature to GitHub. Do not ask about the commits, and pushes. Save means a commit and push to GitHub.
 - only mark an item in progress.md as complete after I say it works
 
 Briefly explain what you created. Ask me before saving the guide to GitHub.</pre>
@@ -635,7 +666,6 @@ Briefly explain what you created. Ask me before saving the guide to GitHub.</pre
       <div class="section-label">✅ Done when…</div>
       <ul class="checklist" id="checklist-6">
         <li><input type="checkbox" id="c6-1"><label for="c6-1">The Daily Notes project skill is created</label></li>
-        <li><input type="checkbox" id="c6-2"><label for="c6-2">The skill's description tells the AI tool when to use it</label></li>
       </ul>
     </div>
 
@@ -656,33 +686,37 @@ Briefly explain what you created. Ask me before saving the guide to GitHub.</pre
   <div class="slide" id="slide-7">
     <div class="slide-header">
       <span class="slide-emoji">🏗️</span>
-      <h1 class="slide-title">Organize the Project Files</h1>
-      <p class="slide-concept">Keep project files easy to find.</p>
+      <h1 class="slide-title">Set Up the Project Folders</h1>
+      <p class="slide-concept">Create a clear folder structure before building the app.</p>
     </div>
 
     <div class="section explanation">
-      <p>We'll put each file in a place that makes sense. This helps the AI find what it needs and makes the project easier to return to later.</p>
+      <p>Before building any features, we'll create a clean set of folders and starter files. This gives every part of the app a clear home and makes the project easy to return to later.</p>
     </div>
 
     <div class="section">
       <div class="section-label">💬 Say this to your AI</div>
       <div class="prompt-box">
         <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>Please organize the project files into sensible folders so they
-are easy to find.
+        <pre>Please set up a clean folder and file structure for this project so everything
+has a clear place before we start building.
 
-Use your judgment. Don't ask me to choose technical details.
+Use your judgment and follow the choices in decisions.md and SKILL.md.
+Don't ask me to choose technical details.
 
-Keep the saved guide and the two project notes we've already made unchanged.
-Add any folders or empty files the app needs, but don't build any parts of the
-app yet.
+Keep SKILL.md and the two project notes (progress.md and decisions.md)
+unchanged.
+Create the folders and empty starter files the app will need — for the app
+itself, the pages and visual design, and automated checks — but don't build
+any features of the app yet.
 
-Briefly explain what you organized in plain language.</pre>
+Briefly explain what the main folders and files are for in plain language.
+Ask me before saving these changes to GitHub.</pre>
       </div>
     </div>
 
     <div class="section explanation">
-      <p>The project will contain a saved guide, notes about our progress and choices, the app itself, and simple checks to help us see if it works.</p>
+      <p>The project will contain a saved guide (SKILL.md), notes about our progress and choices, the app itself, and simple checks to help us see if it works.</p>
       <p>The AI will choose the technical file names and organize them for you. You don't need to memorize or understand them.</p>
       <details>
         <summary>Curious what the project's files might look like? (Optional)</summary>
@@ -706,29 +740,29 @@ Briefly explain what you organized in plain language.</pre>
 ├── requirements.txt     ← lists all Python packages used
 ├── progress.md
 └── decisions.md</pre>
+        <div class="note-box">
+          💡 <strong>The folder path is only an example.</strong> This example shows a
+          skill under <code>.github/skills</code>, which may be the right location
+          for GitHub Copilot. Other AI assistants can require a different
+          folder. The AI should detect your environment, choose its supported
+          location, and save the skill so it is loaded automatically in future
+          sessions. You do not need to type or manage the path yourself.
+        </div>
       </details>
-      <div class="note-box">
-        💡 <strong>The folder path is only an example.</strong> This example shows a
-        skill under <code>.github/skills</code>, which may be the right location
-        for GitHub Copilot. Other AI tools and agents can require a different
-        folder. The AI should detect your environment, choose its supported
-        location, and save the skill so it is loaded automatically in future
-        sessions. You do not need to type or manage the path yourself.
-      </div>
     </div>
 
     <div class="section">
       <div class="section-label">✅ Done when…</div>
       <ul class="checklist" id="checklist-7">
-        <li><input type="checkbox" id="c7-1"><label for="c7-1">The project files are arranged in sensible folders</label></li>
+        <li><input type="checkbox" id="c7-1"><label for="c7-1">The project folders and starter files are created</label></li>
         <li><input type="checkbox" id="c7-2"><label for="c7-2">The AI explained what the main folders and files are for</label></li>
         <li><input type="checkbox" id="c7-3"><label for="c7-3">The changes were saved to GitHub only after I approved</label></li>
       </ul>
     </div>
 
     <div class="closing-box">
-      🤖 <strong>Before moving on:</strong> Any questions about how the files are organized?
-      It might feel like a lot of files — but you won't need to touch most of them directly.
+      🤖 <strong>Before moving on:</strong> Any questions about the project folders and files?
+      It might feel like a lot of files — but you won't need to touch most of them directly. You can always ask later too.
     </div>
   </div>
 
@@ -748,9 +782,13 @@ Briefly explain what you organized in plain language.</pre>
 
       <p>This is commonly called <strong>"Hello World"</strong> — a simple first thing to try with a new app. It shows that the app has started and can display a message.</p>
 
-      <p>After the AI prepares the app, it will tell you exactly what to type to start it.
+      <p>After the AI prepares the app, it will tell you exactly what to type in the terminal (the command box in your editor or computer) to start it — or it can start the app for you.
       You'll then open <a href="http://localhost:5000" target="_blank">http://localhost:5000</a> in your browser
       to see the result.</p>
+
+      <div class="note-box">
+        💡 <strong>What is <code>localhost:5000</code>?</strong> <code>localhost</code> means your own computer. The app runs privately on your machine — only you can see it, not anyone on the internet.
+      </div>
 
       <div class="note-box">
         💡 <strong>From now on:</strong> after the AI changes the app, it will give you simple steps to try it. If it works, the AI will ask before saving the changes to GitHub. Nothing is saved until you agree.
@@ -763,7 +801,7 @@ Briefly explain what you organized in plain language.</pre>
         <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
         <pre>Please get the app ready to open in my browser and show the words
 "Hello, Daily Notes!" on the page.
-Tell me exactly what I need to type to start it.
+Tell me exactly what I need to do to start the app.
 Keep it simple for now — we'll add more later.</pre>
       </div>
     </div>
@@ -796,6 +834,8 @@ Keep it simple for now — we'll add more later.</pre>
 
     <div class="section explanation">
       <p>An AI <strong>session</strong> is one chat conversation. When a chat gets long, it can be harder for the AI to keep the current task in focus. Giving each main task its own chat helps keep the conversation focused.</p>
+
+      <p>The tasks in this exercise are small, so you may not need a new session for technical reasons. We still ask you to start a fresh chat because it is useful to practise this habit now, while the project is simple.</p>
 
       <p>A new chat does not erase the project. The AI won't automatically remember earlier chats, but the saved project files remain. The project notes record earlier decisions and completed work, so the AI can read them and continue from there.</p>
     </div>
@@ -832,9 +872,13 @@ Keep it simple for now — we'll add more later.</pre>
     <div class="section explanation">
       <p>Without a safe place to keep them, your notes would disappear when you close the app. We'll ask the AI to make sure your notes are still there when you come back.</p>
 
-      <p>Your notes will be kept in a file on your computer. You don't need to install or open a separate program to use it.</p>
+      <p>Your notes will be kept in a file (=SQLite database) on your computer. You don't need to install or open a separate program to use this file.</p>
 
       <p>You don't need to know how this works behind the scenes. Just ask the AI to set it up for you.</p>
+
+      <div class="note-box">
+        💡 <strong>What is a database?</strong> It's simply the place (in this case, a file on your computer) where the app stores your notes so they stay saved between visits.
+      </div>
     </div>
 
     <div class="section">
@@ -842,8 +886,7 @@ Keep it simple for now — we'll add more later.</pre>
       <div class="prompt-box">
         <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
         <pre>Let's make sure the app can save my notes.
-Please create the database the app needs so my notes are still here when I
-come back.
+Please create the database the app needs so my notes are permanently saved.
 In simple words, explain how my notes will be kept safe.</pre>
       </div>
     </div>
@@ -879,14 +922,7 @@ In simple words, explain how my notes will be kept safe.</pre>
     </div>
 
     <div class="section explanation">
-      <p>First, we'll add a place where you can write a note and a button to save it.</p>
-
-      <p>Each time we add something to the app:</p>
-      <ol>
-        <li>Send the ready-made message below</li>
-        <li>The AI makes the change and tells you how to try it</li>
-        <li>Try it and tell the AI whether it works</li>
-      </ol>
+      <p>Here we'll add a place where you can write a note and a button to save it.</p>
     </div>
 
     <div class="section">
@@ -963,7 +999,7 @@ When I save a new note, show it in the list right away.</pre>
 
     <div class="closing-box">
       🤖 <strong>Before moving on:</strong> The app is starting to feel real!
-      Any questions before we add the ability to delete notes?
+      Any questions before we make the app look better?
     </div>
   </div>
 
@@ -1012,7 +1048,7 @@ Make it easy to read on both a computer and a phone.</pre>
     <div class="closing-box">
       🤖 <strong>Before moving on:</strong> Happy with the look?
       If you'd like anything changed, just tell me.
-      When you're satisfied, we'll add simple checks to make sure the app keeps working.
+      When you're satisfied, we'll review the automatic checks that make sure the app keeps working.
     </div>
   </div>
 
@@ -1032,13 +1068,13 @@ Make it easy to read on both a computer and a phone.</pre>
     </div>
 
     <div class="section explanation">
-      <p>We can ask the AI to add simple checks that make sure parts of the app still work after changes. These checks run on their own and report whether something is wrong.</p>
+      <p>Thanks to the project skill you created earlier, the AI has been adding automatic checks (module tests) as you built each feature. These checks run on their own and report whether something is wrong.</p>
 
-      <p>If a later change causes a problem, one of these checks may catch it before someone using the app does.</p>
+      <p>If a later change causes a problem, one of these checks may catch it before someone using the app does. Let's review all the checks we have so far and make sure nothing is missing.</p>
 
       <div class="note-box">
         📌 You don't need to create these checks yourself.
-        The AI will do that. Your job is to understand <strong>why they help</strong>,
+        The AI adds and runs them automatically after each feature. Your job is to understand <strong>why they help</strong>,
         not how they work behind the scenes.
       </div>
 
@@ -1049,9 +1085,8 @@ Make it easy to read on both a computer and a phone.</pre>
       <div class="section-label">💬 Say this to your AI</div>
       <div class="prompt-box">
         <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>Please add simple automatic checks to make sure saving a note and
-showing all saved notes still work.
-Run the checks and tell me whether they pass.
+        <pre>Please run all the automatic checks we have so far and tell me whether they pass.
+Make sure saving a note and showing all saved notes are both covered — add any missing check if needed.
 Explain in one short, simple sentence what each check does.</pre>
       </div>
     </div>
@@ -1095,7 +1130,6 @@ Explain in one short, simple sentence what each check does.</pre>
         <li>what the user should be able to do and see</li>
         <li>what should happen on the page after deleting a note</li>
         <li>how the user knows that deleting worked</li>
-        <li>that the new feature must be tested and must not break the existing features</li>
       </ul>
     </div>
 
@@ -1104,7 +1138,7 @@ Explain in one short, simple sentence what each check does.</pre>
       <ul class="checklist" id="checklist-15">
         <li><input type="checkbox" id="delete-1"><label for="delete-1">A note can be deleted successfully in the app</label></li>
         <li><input type="checkbox" id="delete-2"><label for="delete-2">Deleted notes disappear from the page and are no longer saved</label></li>
-        <li><input type="checkbox" id="delete-3"><label for="delete-3">The AI checked that deleting a note works</label></li>
+        <li><input type="checkbox" id="delete-3"><label for="delete-3">The AI checked that deleting a note works by writin tests for this feature</label></li>
         <li><input type="checkbox" id="delete-4"><label for="delete-4"><code>progress.md</code> is updated to mark this change complete</label></li>
         <li><input type="checkbox" id="delete-5"><label for="delete-5">The changes were saved to GitHub only after I approved</label></li>
       </ul>
@@ -1155,7 +1189,7 @@ After saving, confirm that GitHub is up to date.</pre>
     <div class="section">
       <div class="section-label">✅ Done when…</div>
       <ul class="checklist" id="checklist-16">
-        <li><input type="checkbox" id="c16-1"><label for="c16-1"><code>README.md</code> created and saved to GitHub with my approval</label></li>
+        <li><input type="checkbox" id="c16-1"><label for="c16-1"><code>README.md</code> written and saved to GitHub with my approval</label></li>
         <li><input type="checkbox" id="c16-2"><label for="c16-2"><code>progress.md</code> marked complete and saved with my approval</label></li>
         <li><input type="checkbox" id="c16-3"><label for="c16-3">I checked GitHub in the browser — it's all there</label></li>
       </ul>
@@ -1187,8 +1221,8 @@ After saving, confirm that GitHub is up to date.</pre>
         <li>✅ Organized the project files</li>
         <li>✅ Added three useful features to the app, one at a time</li>
         <li>✅ Improved how the app looks</li>
-        <li>✅ Added simple test cases to help catch problems</li>
-        <li>✅ Saved the finished work to GitHub (it's sill private in there, so only you can see it)</li>
+        <li>✅ Added simple automatic checks to help catch problems</li>
+        <li>✅ Saved the finished work to GitHub (it's still private in there, so only you can see it)</li>
       </ul>
 
       <p><strong>Here's what you learned:</strong></p>
@@ -1203,7 +1237,7 @@ After saving, confirm that GitHub is up to date.</pre>
       <p><strong>What's next?</strong> You can:</p>
       <ul>
         <li>Add something new — just ask the AI</li>
-        <li>Share the GitHub link with someone (you need to 1st change the visibility of your repository to <i>public)</i></li>
+        <li>Share the GitHub link with someone (first change your GitHub project from Private to Public in its settings)</li>
         <li>Start another project using the same steps (OR, take a look at the next slide!)</li>
       </ul>
 
@@ -1250,6 +1284,10 @@ What are three useful things I could add next, from easiest to hardest?</pre>
       </div>
 
       <p>A good plan includes the application's purpose, everything it should do, the tools to use, the project files, important decisions, and how each phase will be tested. It also tells the AI how to continue in a fresh chat without forgetting what has already been done.</p>
+
+      <div class="note-box">
+        💡 <strong>About the template prompt below:</strong> It mentions a few extra testing tools (like Playwright and module tests) that weren't needed earlier in this course. You don't need to know them — they are there so the AI builds even stronger automatic checks for your next project.
+      </div>
     </div>
 
     <div class="section">
