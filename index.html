@@ -93,7 +93,7 @@
     .slide.active { display: block; }
 
     .slide-header {
-      margin-bottom: 24px;
+      margin-bottom: 36px;
     }
     .slide-emoji { font-size: 2.4rem; display: block; margin-bottom: 8px; }
     .slide-title { font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
@@ -122,6 +122,9 @@
       line-height: 1.65;
     }
     .explanation li { margin-bottom: 6px; }
+    .explanation :is(p, ul, ol, pre) + :is(.note-box, .deeper-box) {
+      margin-top: 24px;
+    }
     .explanation code {
       background: #eee;
       padding: 1px 5px;
@@ -152,19 +155,24 @@
       border-left-color: #dc2626;
     }
     .deeper-box {
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
+      background: transparent;
+      border: 1px solid transparent;
       border-radius: 8px;
       padding: 12px 16px;
       margin: 12px 0;
       font-size: 0.92rem;
       line-height: 1.55;
     }
+    .deeper-box[open] {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
     .deeper-box summary {
       cursor: pointer;
       font-weight: 600;
       color: #334155;
     }
+    .deeper-box summary + p { margin-top: 20px; }
     .deeper-box p {
       margin-top: 8px;
       margin-bottom: 0;
@@ -201,6 +209,7 @@
     .copy-btn.copied { background: #16a34a; }
 
     /* ── Checklist ── */
+    .section:has(> .checklist) { margin-top: 40px; }
     .checklist { list-style: none; padding: 0; }
     .checklist li {
       display: flex;
@@ -279,6 +288,16 @@
       font-size: 0.75rem;
     }
     #reset-link a { color: #aaa; cursor: pointer; text-decoration: underline; }
+    #repository-link {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.75rem;
+    }
+    #repository-link a {
+      color: #2563eb;
+      font-weight: 600;
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
@@ -1439,6 +1458,10 @@ wait for my approval before creating files or saving anything to GitHub.</pre>
 
   <div id="reset-link">
     <a onclick="resetProgress()">Reset progress</a>
+  </div>
+
+  <div id="repository-link">
+    <a href="https://github.com/TG0/short-AI-training-self-learning-course" target="_blank" rel="noopener noreferrer">Course repository on GitHub</a>
   </div>
 
 </div><!-- /main -->
