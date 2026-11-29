@@ -959,32 +959,128 @@ Write a short README.md with what the app does, its tools, and exact setup, star
 
     <div class="section explanation">
       <p>Think of one change you requested. What did you ask the AI to do, and what did you look for in the browser to know it worked?</p>
-      <p>When you’re ready, finish the course or try the planning exercise for another app.</p>
-      <button class="course-link" type="button" onclick="goNext()">Open the optional planning exercise</button>
+      <p>When you’re ready, finish the course or see how to ask the AI for a plan for all of Daily Notes in one message.</p>
+      <button class="course-link" type="button" onclick="goNext()">Open Plan Ahead (optional)</button>
     </div>
     <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
   </section>
 
-  <!-- Optional follow-up -->
+  <!-- Plan Ahead (optional) -->
   <section class="slide" id="slide-18" data-finish data-optional>
     <div class="slide-header">
       <span class="slide-emoji" aria-hidden="true">🔭</span>
-      <h1 class="slide-title" tabindex="-1">Plan Another App (Optional)</h1>
+      <h1 class="slide-title" tabindex="-1">Plan Ahead</h1>
     </div>
 
     <div class="section explanation">
-      <p>Sketch the goal and the most important features. Start with one small piece you can try. Use what you learn to revise the rest of the plan.</p>
-      <p>Replace the two parts in brackets with your own idea and features.</p>
+      <p>In this course, we intentionally planned and built the application <strong>one small step at a time</strong>. That made it easier to understand each decision, try it, and continue safely.</p>
+
+      <p>For your next application, a better starting point is to <strong>plan the whole application at once, as far ahead as possible</strong>. The AI can turn that overview into small, ordered phases. Each phase should still be small enough to finish and check in one AI session.</p>
+
+      <div class="note-box">
+        <span aria-hidden="true">💡</span> <strong>Plan big. Build small.</strong> One detailed message can create the complete plan. Then build and test one phase at a time instead of asking the AI to do the entire application in one attempt.
+      </div>
+
+      <p>A good plan includes the application's purpose, everything it should do, the tools to use, the project files, important decisions, and how each phase will be tested. It also tells the AI how to continue in a fresh chat without forgetting what has already been done.</p>
+
+      <div class="note-box">
+        <span aria-hidden="true">💡</span> <strong>About the template prompt below.</strong> It also asks for browser tests with Playwright, which weren't needed earlier in this course. They check the app by using it like a real person, in addition to the module tests you already know. You don't need to know them. They are there so the AI builds even stronger automatic checks for your next project.
+      </div>
+
+      <p>To see the plan, copy the message into a fresh AI chat and choose English or Finnish in the message. If you want to keep your work on your computer, replace the GitHub steps with saving versions on your computer.</p>
     </div>
 
     <div class="section prompt-section">
-      <h2 class="section-label">Planning message</h2>
+      <h2 class="section-label">Copy this message to plan all of Daily Notes</h2>
       <div class="prompt-box">
         <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>I want to build [APP IDEA]. The user should be able to [TWO OR THREE THINGS].
-Outline a few small steps. For each step, say what I’ll be able to try and what success looks like. Tell me which step you’d start with and ask me about any important choice. Wait for me to review the plan before building.</pre>
+        <pre>I want to create a simple personal notes web application
+called Daily Notes.
+It must let me write a note, see all saved notes with their dates, and delete
+a note. It must look clean and work on a phone as well as a computer.
+
+This message is for planning only. Do not build the application yet.
+First make one complete, ordered plan for the whole application. Look ahead
+as far as possible so the early choices support all later features and do not
+need to be redone.
+
+Use these choices:
+- Python for the application
+- Flask to run the application
+- SQLite to save notes permanently
+- regular HTML, CSS, and JavaScript for the pages and buttons
+- pytest for the automatic tests
+- Python and Playwright for testing the application in a browser
+- Git and GitHub for saving versions of the project
+
+Plan the project so that a beginner can review and try it. Use plain language,
+short explanations, and no unnecessary technical detail. Keep the words shown
+in the application, the code comments, and the project notes in [ENGLISH /
+FINNISH — choose one].
+
+The plan must include:
+1. decisions.md, which records the important choices and why we made them.
+2. progress.md, which lists every phase and subphase, the current application
+   status, what was completed in the current AI session, and the exact next
+   subphase. Update it at the end of every AI session so the next session can
+   continue without relying on the previous chat. Only mark a subphase
+   complete after I confirm that it works.
+3. The project's saved AI skill or agent instruction file, which tells future
+   AI chats to read progress.md and decisions.md before working; follow the
+   recorded choices;
+   explain things in short, beginner-friendly steps; do the coding for me;
+   ask me to try each change; and ask for my approval before saving to GitHub.
+   Check which AI tool and agent are being used now. Save the skill or
+   instruction file in the format and location supported by that tool so it
+   will be discovered and loaded automatically in future AI sessions. Do not
+   give me a fixed path to follow. If another agent needs a different location,
+   choose and verify the location it supports.
+4. A clear project folder and file structure.
+5. Setup instructions for opening and running the application.
+6. A complete implementation plan for the project setup, saving a note,
+   showing saved notes, deleting a note, mobile-friendly styling, and final
+   documentation. You decide how to divide this work into phases and
+   subphases. Each subphase must be small enough to complete, test, explain,
+   and review in one AI session. If a subphase is too large, split it further.
+   Number the phases and subphases and show what each one depends on. For
+   every subphase, state:
+   - the exact goal
+   - the files likely to change
+   - the module tests to add or update
+   - how I will try it
+   - what must be true before the subphase is considered complete
+7. In every subphase, focused module tests that check the behavior added in
+   that subphase. Include both a successful case and useful failure or edge
+   cases.
+8. For every feature, end-to-end browser tests written in Python with
+   Playwright, in addition to the module tests. The browser tests must open the
+   running application and use it like a real person, including both the
+   successful path and useful failure or edge cases.
+9. A short manual check I can do in the application after each subphase.
+10. A pause after each subphase while I try it and report what happened. The AI
+   must not continue to the next subphase until I approve.
+11. A clear verification step and a separate GitHub save step for each
+    completed subphase, after my approval.
+
+Keep the phases in the safest order so that later work builds on tested work.
+Do not combine unrelated features into the same phase. Show which phase can be
+the first task for a fresh AI chat and how that chat should use progress.md,
+decisions.md, and the saved project skill.
+
+Before creating anything, show me the complete plan and ask me to review it.
+Tell me about any important choice that is missing. After I approve the plan,
+wait for my approval before creating files or saving anything to GitHub.</pre>
         <p class="copy-status" role="status"></p>
       </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-label">Review the plan</h2>
+      <ul class="checklist" id="checklist-18">
+        <li><input type="checkbox" id="c18-1"><label for="c18-1">I understand why it helps to plan the whole application first</label></li>
+        <li><input type="checkbox" id="c18-2"><label for="c18-2">I understand why the complete plan is split into small phases</label></li>
+        <li><input type="checkbox" id="c18-3"><label for="c18-3">I know to test, review, and approve each phase before continuing</label></li>
+      </ul>
     </div>
     <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
   </section>
@@ -1053,7 +1149,9 @@ Outline a few small steps. For each step, say what I’ll be able to try and wha
     box.parentElement.classList.toggle('checked', box.checked);
     box.addEventListener('change', () => {
       progress.checked[box.id] = box.checked;
-      if (!box.checked) progress.complete = false;
+      if (!box.checked && !box.closest('.slide').hasAttribute('data-optional')) {
+        progress.complete = false;
+      }
       box.parentElement.classList.toggle('checked', box.checked);
       saveProgress();
       updateNav();
@@ -1120,7 +1218,7 @@ Outline a few small steps. For each step, say what I’ll be able to try and wha
   function updateNav() {
     const slide = slides[currentIndex];
     const finishing = slide.hasAttribute('data-finish');
-    const remaining = uncheckedCount(slide);
+    const remaining = slide.hasAttribute('data-optional') ? 0 : uncheckedCount(slide);
     backButton.disabled = currentIndex === 0;
     nextButton.disabled = remaining > 0 || (finishing && progress.complete);
     nextButton.textContent = 'Next →';
