@@ -3,42 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI self-learning course — Learn to Code with AI</title>
+  <title>Build Daily Notes with AI</title>
   <style>
-
-    /* ── Session-start box ── */
-    .session-box {
-      background: #faf5ff;
-      border: 1px solid #e9d5ff;
-      border-radius: 8px;
-      padding: 14px 16px;
-      margin-bottom: 24px;
-      font-size: 0.88rem;
-      line-height: 1.55;
-    }
-    .session-box summary {
-      cursor: pointer;
-      font-weight: 600;
-      color: #7c3aed;
-      list-style: none;
-    }
-    .session-box summary::before { content: "🔄 "; }
-    .session-box summary::-webkit-details-marker { display: none; }
-    .session-box .session-prompt {
-      margin-top: 10px;
-      background: #ede9fe;
-      border: 1px solid #c4b5fd;
-      border-radius: 6px;
-      padding: 12px 14px;
-      position: relative;
-    }
-    .session-box .session-prompt pre {
-      font-family: monospace;
-      font-size: 0.85rem;
-      white-space: pre-wrap;
-      color: #4c1d95;
-      line-height: 1.55;
-    }
 
     /* ── Reset & base ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -96,17 +62,10 @@
     .slide.active { display: block; }
 
     .slide-header {
-      margin-bottom: 36px;
+      margin-bottom: 24px;
     }
     .slide-emoji { font-size: 2.4rem; display: block; margin-bottom: 8px; }
     .slide-title { font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
-    .slide-concept {
-      font-size: 0.9rem;
-      color: #555;
-      margin-top: 6px;
-      font-style: italic;
-    }
-
     /* ── Sections ── */
     .section { margin-bottom: 28px; }
     .section-label {
@@ -114,7 +73,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #888;
+      color: #475569;
       margin-bottom: 8px;
     }
 
@@ -125,37 +84,12 @@
       line-height: 1.65;
     }
     .explanation li { margin-bottom: 6px; }
-    .explanation :is(p, ul, ol, pre) + :is(.note-box, .deeper-box) {
-      margin-top: 24px;
-    }
-    .explanation code {
+    code {
       background: #eee;
       padding: 1px 5px;
       border-radius: 3px;
       font-family: monospace;
       font-size: 0.9em;
-    }
-    .explanation pre {
-      background: #eee;
-      padding: 12px 16px;
-      border-radius: 6px;
-      font-family: monospace;
-      font-size: 0.85em;
-      overflow-x: auto;
-      white-space: pre;
-    }
-    .note-box {
-      background: #fff8e1;
-      border-left: 4px solid #f59e0b;
-      padding: 10px 14px;
-      border-radius: 0 6px 6px 0;
-      margin: 12px 0;
-      font-size: 0.9rem;
-      line-height: 1.55;
-    }
-    .note-box-red {
-      background: #fef2f2;
-      border-left-color: #dc2626;
     }
     .deeper-box {
       background: transparent;
@@ -175,31 +109,28 @@
       font-weight: 600;
       color: #334155;
     }
-    .deeper-box summary + p { margin-top: 20px; }
-    .deeper-box p {
-      margin-top: 8px;
-      margin-bottom: 0;
-    }
+    .deeper-box[open] > summary { margin-bottom: 12px; }
+    .deeper-box > p { margin-bottom: 8px; }
 
     /* ── AI Prompt box ── */
     .prompt-box {
+      display: grid;
+      gap: 8px;
       background: #f0f4ff;
       border: 1px solid #c7d7fe;
       border-radius: 8px;
       padding: 16px;
-      position: relative;
     }
     .prompt-box pre {
       font-family: monospace;
       font-size: 0.88rem;
       white-space: pre-wrap;
+      overflow-wrap: anywhere;
       line-height: 1.6;
       color: #1e3a8a;
     }
     .copy-btn {
-      position: absolute;
-      top: 10px;
-      right: 10px;
+      justify-self: end;
       background: #2563eb;
       color: #fff;
       border: none;
@@ -209,10 +140,9 @@
       cursor: pointer;
     }
     .copy-btn:hover { background: #1d4ed8; }
-    .copy-btn.copied { background: #16a34a; }
 
     /* ── Checklist ── */
-    .section:has(> .checklist) { margin-top: 40px; }
+    .section:has(> .checklist) { margin-top: 20px; }
     .checklist { list-style: none; padding: 0; }
     .checklist li {
       display: flex;
@@ -233,16 +163,24 @@
       accent-color: #2563eb;
     }
     .checklist label { cursor: pointer; }
-    .checklist li.checked label { text-decoration: line-through; color: #999; }
+    .checklist li.checked label { text-decoration: line-through; color: #475569; }
 
-    /* ── Closing question ── */
-    .closing-box {
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
+    /* ── Notes and closing question ── */
+    .note-box, .closing-box {
+      border: 1px solid;
       border-radius: 8px;
       padding: 14px 16px;
       font-size: 0.9rem;
       line-height: 1.55;
+    }
+    .note-box {
+      background: #fff8e1;
+      border-color: #fde68a;
+      margin: 12px 0;
+    }
+    .closing-box {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
       color: #15803d;
     }
 
@@ -279,27 +217,54 @@
     }
     #checklist-hint {
       font-size: 0.8rem;
-      color: #999;
+      color: #475569;
       text-align: center;
       flex: 1;
     }
+    .course-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1rem;
+      margin-top: 1.5rem;
+      font-size: 0.875rem;
+    }
 
-    /* ── Reset progress link ── */
     #reset-link {
-      text-align: center;
-      margin-top: 20px;
-      font-size: 0.75rem;
-    }
-    #reset-link a { color: #aaa; cursor: pointer; text-decoration: underline; }
-    #repository-link {
-      text-align: center;
-      margin-top: 20px;
-      font-size: 0.75rem;
-    }
-    #repository-link a {
-      color: #2563eb;
-      font-weight: 600;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #475569;
+      font: inherit;
       text-decoration: underline;
+      cursor: pointer;
+    }
+
+    @media (max-width: 480px) {
+      #topbar { width: 100%; padding: 12px 16px; gap: 10px; }
+      #main { padding-inline: 16px; }
+      .nav-btn { padding-inline: 12px; }
+    }
+
+    .prompt-section:last-child { margin-bottom: 0; }
+    .copy-status { margin: 0; font-size: 0.85rem; }
+    .copy-status:empty { position: absolute; }
+    #course-help { margin-top: 1rem; }
+    #course-help details { margin-top: 0.75rem; }
+    #course-help details > p { margin-bottom: 0.75rem; }
+    #course-help .prompt-section { margin-top: 0.75rem; }
+    #course-complete { margin-top: 1rem; }
+    .course-link {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #1d4ed8;
+      font: inherit;
+      font-weight: 600;
+      text-align: left;
+      text-decoration: underline;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -309,1284 +274,917 @@
 <div id="topbar">
   <span id="course-title">🎓 AI self-learning course</span>
   <div id="progress-bar-wrap"><div id="progress-bar"></div></div>
-  <span id="slide-counter"></span>
+  <span id="slide-counter" aria-live="polite"></span>
 </div>
 
 <!-- MAIN -->
-<div id="main">
+<main id="main">
 
-  <!-- ═══════════════════════════════════════════════
-       SLIDE 0 — Welcome
-  ══════════════════════════════════════════════════ -->
-  <div class="slide" id="slide-0">
+  <!-- Welcome -->
+  <section class="slide" id="slide-0">
     <div class="slide-header">
-      <span class="slide-emoji">👋</span>
-      <h1 class="slide-title">Welcome!</h1>
-      <p class="slide-concept">What is this course — and how does it work?</p>
+      <span class="slide-emoji" aria-hidden="true">👋</span>
+      <h1 class="slide-title" tabindex="-1">Build Daily Notes with AI</h1>
     </div>
 
     <div class="section explanation">
-      <p>In this course, you'll build a small web app (you'll run in your own PC) with help from an AI. You don't need coding experience. You'll learn how to explain what you want, check the result, and ask for changes when needed.</p>
-
-      <p><strong>The course works like this:</strong></p>
-      <ul>
-        <li>This slideshow guides you <strong>one step at a time</strong></li>
-        <li>For each step, you chat with an AI in the chat window</li>
-        <li>Each step has a ready-made message: copy it, paste it into your AI chat, and send it</li>
-        <li>Tick the checklist when done, then press <strong>Next →</strong></li>
-      </ul>
-
-      <p>The app you'll build is called <strong>Daily Notes</strong> — a simple personal
-      notes app. You'll write notes, see them all, and delete them.</p>
-
-      <div class="note-box">
-        📌 <strong>Before you start:</strong> This course assumes you already have an AI assistant installed on your computer. Create a <strong>new, empty folder</strong> for your Daily Notes project and open it in your editor (usually <em>File → Open Folder</em>). If Python or Git is not installed yet, the AI can check this and help you install them.
-      </div>
-
-      <div class="note-box">
-        💡 <strong>Good to know:</strong> Your AI assistant may sometimes ask your permission before running a command or installing a tool — that's normal. If you ever see an error or something doesn't work, just copy-paste the error message or describe what happened in the chat, and the AI will help fix it.
-      </div>
-
+      <p>You’ll build a web app that can save, show and delete notes. The AI writes the code. You ask for one change at a time and try it in your browser. Tick the checks you’ve completed, then select <strong>Next</strong>.</p>
+      <p>Create a new folder named <code>daily-notes</code> in a place you can find again. Keep the course page open in your browser and use the new folder for the app. If you’re returning, open your existing Daily Notes folder.</p>
+      <p>If you’re on a work computer, check which AI tools, installations and GitHub accounts your workplace allows. You can finish the course and keep your work on your computer.</p>
     </div>
 
     <div class="section">
-      <div class="section-label">💬 Say this to your AI — to get started</div>
-      <div class="prompt-box">
-        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>Hi! I'm following a course to build a small web app called Daily Notes.
-Please explain things in simple language and help me follow the steps in the slides.
-I'll send you a ready-made message for each task. For each task, do only what that
-message asks, then stop and wait for my next message. Please wait for my first task.</pre>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-label">✅ Done when…</div>
-      <ul class="checklist" id="checklist-0">
-        <li><input type="checkbox" id="c0-1"><label for="c0-1">I've read this slide</label></li>
-        <li><input type="checkbox" id="c0-2"><label for="c0-2">I've sent the first message to my AI</label></li>
+      <h2 class="section-label">Done when…</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c0-1"><label for="c0-1">I know which folder I’ll use for my Daily Notes app</label></li>
       </ul>
     </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
 
-    <div class="closing-box">
-      🤖 <strong>Before moving on:</strong> Any questions about getting started?
-      You can ask at any point.
-      You can always ask later too.
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════
-       SLIDE 1 — What This Course Is (and Isn't)
-  ══════════════════════════════════════════════════ -->
-  <div class="slide" id="slide-1">
+  <!-- Recommended agent -->
+  <section class="slide" id="slide-copilot">
     <div class="slide-header">
-      <span class="slide-emoji">🗺️</span>
-      <h1 class="slide-title">What This Course Is (and Isn't)</h1>
-      <p class="slide-concept">What you'll learn, and what the AI will handle.</p>
+      <span class="slide-emoji" aria-hidden="true">💬</span>
+      <h1 class="slide-title" tabindex="-1">Open GitHub Copilot in VS Code</h1>
     </div>
 
     <div class="section explanation">
-      <p>This course teaches you how to work with an AI to build software.</p>
-
-      <p>You'll learn how to:</p>
-      <ul>
-        <li>Describe what you want clearly enough that an AI can build it</li>
-        <li>Add one thing (app feature) at a time, then try it out</li>
-        <li>Keep your work organised and saved</li>
-        <li>Set up a guide so the AI automatically adds and runs checks after each new feature</li>
-      </ul>
-
-      <p>The AI handles the coding and technical setup. You decide what the app should do and check the result. You can ask the AI for an explanation whenever you want.</p>
-      
-      <div class="note-box">
-        📌 <strong>For beginners:</strong> This course uses the Python programming language, but you don't need a technical background or coding experience. The AI writes the code; you guide it and check the result.
-      </div>
-
-      <div class="note-box note-box-red">
-        <strong>This course does not teach you to manually write an app from scratch or explain every behind-the-scenes detail. You'll learn how to guide the AI and understand what it builds at a high level.</strong>
-      </div>
-
-
-    </div>
-
-    <div class="closing-box">
-      🤖 <strong>Before moving on:</strong> Any questions about the course scope?
-      You can ask the AI at any point if something is unclear.
-      You can always ask later too.
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════
-       SLIDE 2 — What is GitHub?
-  ══════════════════════════════════════════════════ -->
-  <div class="slide" id="slide-2">
-    <div class="slide-header">
-      <span class="slide-emoji">🐙</span>
-      <h1 class="slide-title">What is GitHub?</h1>
-      <p class="slide-concept">An online copy of your project, with a record of its changes.</p>
-    </div>
-
-    <div class="section explanation">
-      <p>Before we set anything up, it helps to understand <em>why</em> we're using GitHub (<a href="https://github.com/" target="_blank">https://github.com/</a>)</p>
-
-      <p>Imagine you're writing a long document. You save it. Then you change something.
-        Then you save again. But now you can't get the old version back. Also your hard drive could fail and you'd lose everything.</p>
-
-      <p>When you save a change to GitHub, it keeps a record of your project. You can look at an earlier saved version, and you'll have an online copy if something happens to your computer.</p>
-
-      <p>A few terms you'll hear:</p>
-      <ul>
-        <li><strong>Repository (repo)</strong> — a project folder on GitHub. Like a Google Drive folder, but for code.</li>
-        <li><strong>Commit</strong> — a named snapshot. "Here's what the project looks like right now". As you make changes in your project, you create new commits for each change to save those changes.</li>
-        <li><strong>Push</strong> — sending your commits from your computer up to GitHub.</li>
-      </ul>
-
-      <div class="note-box">
-        💡 In this course, the AI saves each change after you've tried it and agreed. You won't need to type special instructions to save your work to Github.
-      </div>
-      <div class="note-box">
-        💡 GitHub offers a free plan for individuals and organisations. We'll use it to keep a copy of your app in a safe place outside of your computer.
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-label">✅ Done when…</div>
-      <ul class="checklist" id="checklist-2">
-        <li><input type="checkbox" id="c2-1"><label for="c2-1">I understand what GitHub is and why we use it</label></li>
-        <li><input type="checkbox" id="c2-2"><label for="c2-2">I know what "commit" and "push" mean at a high level</label></li>
-      </ul>
-    </div>
-
-    <div class="closing-box">
-      🤖 <strong>Before moving on:</strong> Any questions about GitHub?
-      Feel free to ask the AI: <em>"Can you explain GitHub to me like I've never heard of it?"</em>
-      You can always ask later too.
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════
-       SLIDE 3 — GitHub Setup
-  ══════════════════════════════════════════════════ -->
-  <div class="slide" id="slide-3">
-    <div class="slide-header">
-      <span class="slide-emoji">🐙</span>
-      <h1 class="slide-title">GitHub Setup</h1>
-      <p class="slide-concept">A place to keep an online copy of your project's files.</p>
-    </div>
-
-    <div class="section explanation">
-      <p>Now that you know what GitHub is, let's set it up. You'll create a repository for your project, copy its address, and hand it to the AI — which takes care of the rest.</p>
-
-      <p><strong>Steps:</strong></p>
+      <p>Using another AI tool? Select <strong>Next</strong> for its setup.</p>
       <ol>
-        <li>Go to <a href="https://github.com" target="_blank">github.com</a> and create a free account (if you don't have one yet)</li>
-        <li>Once logged in, click the <strong>"+"</strong> button (top right) → <strong>"New repository"</strong></li>
-        <li>Name it: <code>daily-notes</code></li>
-        <li>Set it to <strong>Private</strong></li>
-        <li>Check <strong>"Add a README file"</strong></li>
-        <li>Click <strong>"Create repository"</strong></li>
-        <li>Copy the repository URL — it looks like: <code>https://github.com/YOUR-USERNAME/daily-notes</code></li>
+        <li>Open <strong>Visual Studio Code</strong>. If you need it, use the <a href="https://code.visualstudio.com/download" target="_blank" rel="noopener noreferrer">VS Code download page</a>.</li>
+        <li>In VS Code, select <strong>File → Open Folder</strong> and open <code>daily-notes</code>. If VS Code asks, select <strong>Trust</strong> for the folder you created.</li>
+        <li>Use the <strong>Copilot</strong> icon in the status bar, select <strong>Use AI Features</strong> if offered and follow the sign-in prompts. Open <strong>Chat → Open Chat</strong> from the title bar and select <strong>New Chat (+)</strong>.</li>
+        <li>Below the chat box, choose <strong>Copilot</strong> as the Session Target and <strong>Agent</strong> as the Agent. Leave the model on <strong>Auto</strong> and permissions on <strong>Manual</strong>. Use the chat in your open VS Code folder.</li>
       </ol>
+      <p>If your menus look different, see the <a href="https://code.visualstudio.com/docs/agents/quickstart?agent-surface=chat-view" target="_blank" rel="noopener noreferrer">VS Code quickstart with screenshots</a>.</p>
+    </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
 
-      <p>Then paste the URL into the AI chat using the prompt below.</p>
-
-      <div class="note-box">
-        💡 <strong>Private repository</strong> means only you can see your project on GitHub. When the AI connects your computer to GitHub, you may be asked to sign in or approve access — that's normal.
-      </div>
+  <!-- Other agents -->
+  <section class="slide" id="slide-other-agent">
+    <div class="slide-header">
+      <span class="slide-emoji" aria-hidden="true">🧰</span>
+      <h1 class="slide-title" tabindex="-1">Using Another AI Tool?</h1>
     </div>
 
-    <div class="section">
-      <div class="section-label">💬 Say this to your AI — paste your GitHub URL</div>
+    <div class="section explanation">
+      <p>Copilot users can move straight to <strong>Next</strong>.</p>
+      <ol>
+        <li>Start a local coding session in your tool. Open or select the <code>daily-notes</code> folder you created.</li>
+        <li>Choose a mode that can edit that folder and run commands on your computer. A chat that only returns text needs a coding agent to do the hands-on work in this course.</li>
+        <li>Keep approvals on for actions you want to review. Use the same course prompts and the setup check on the next slide.</li>
+      </ol>
+    </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
+
+  <!-- Setup check -->
+  <section class="slide" id="slide-ready">
+    <div class="slide-header">
+      <span class="slide-emoji" aria-hidden="true">🔎</span>
+      <h1 class="slide-title" tabindex="-1">Check Your Setup</h1>
+    </div>
+
+    <div class="section explanation">
+      <p>Select <strong>Copy</strong>, paste the message into your AI chat and send it. Check the folder name in the reply. If a tool is missing, follow the AI’s instructions and try again.</p>
+      <p>If the AI can only suggest commands, switch to local coding mode. If an approval request is unclear, ask what it does. For Finnish replies, add “Please reply in Finnish.”</p>
+    </div>
+
+    <div class="section prompt-section">
+      <h2 class="section-label">Send this to your AI</h2>
       <div class="prompt-box">
-        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>I've created an online project folder on GitHub. Here's its address:
-[PASTE YOUR URL HERE]
-
-Please connect the project files on this computer to it. Don't upload any files
-from this computer to GitHub yet. Briefly explain what you're doing as you go.</pre>
+        <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>I’m building Daily Notes one step at a time. Explain things in simple language.
+Confirm you’re in my daily-notes folder. If you’re elsewhere, show me how to open it and wait.
+Check that you can write a temporary file there, then remove it. Run checks for Python 3 and Git. Tell me what worked and what’s missing. Ask before installing anything and wait for my next task.</pre>
+        <p class="copy-status" role="status"></p>
       </div>
     </div>
 
     <div class="section">
-      <div class="section-label">✅ Done when…</div>
-      <ul class="checklist" id="checklist-3">
-        <li><input type="checkbox" id="c3-1"><label for="c3-1">I have a GitHub account</label></li>
-        <li><input type="checkbox" id="c3-2"><label for="c3-2">I created the <code>daily-notes</code> repository on GitHub</label></li>
-        <li><input type="checkbox" id="c3-3"><label for="c3-3">I pasted the URL into the AI chat</label></li>
-        <li><input type="checkbox" id="c3-4"><label for="c3-4">The AI confirmed this project is connected to GitHub</label></li>
+      <h2 class="section-label">Done when…</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c0-2"><label for="c0-2">I sent the setup check to my AI</label></li>
+        <li><input type="checkbox" id="setup-ready"><label for="setup-ready">The AI confirmed the right folder, file access and working Python 3 and Git commands</label></li>
       </ul>
     </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
 
-    <div class="closing-box">
-      🤖 <strong>Before moving on:</strong> Any questions about GitHub or what just happened?
-      Remember — you can always ask questions later too.
-      You can always ask later too.
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════
-       SLIDE 4 — Workspace Setup
-  ══════════════════════════════════════════════════ -->
-  <div class="slide" id="slide-4">
+  <!-- Python setup -->
+  <section class="slide" id="slide-4">
     <div class="slide-header">
-      <span class="slide-emoji">📂</span>
-      <h1 class="slide-title">Get the Project Ready</h1>
-      <p class="slide-concept">Prepare what the app needs before we start building it.</p>
+      <span class="slide-emoji" aria-hidden="true">📂</span>
+      <h1 class="slide-title" tabindex="-1">Get the Project Ready</h1>
     </div>
 
     <div class="section explanation">
-      <p>Before building the app, the AI will set up the tools it needs. Copy the message below and send it in your AI chat.</p>
-
-      <p>We'll ask the AI to get the project ready for building the app. It will keep this project's tools separate from other projects, so they don't get mixed up.</p>
-
-      <p>We'll use <strong>Flask</strong>, a tool that helps the app respond when you use it. The AI will set it up for you.</p>
-
-      <p>You don't need to know how the setup works. Just ask the AI to prepare it and explain the idea in simple language.</p>
-
-      <div class="note-box">
-        💡 <strong>Why a separate set of tools?</strong> Think of it as giving this project its own toolbox, so the tools used here don't get mixed up with other projects on your computer.
-      </div>
-
-      <details class="deeper-box">
-        <summary>Want deeper knowledge? Flask, backend, and frontend (Optional)</summary>
-        <p><strong>Flask</strong> is a tool for the Python programming language used to build the <strong>backend</strong> of a web app.</p>
-        <p>The <strong>backend</strong> runs behind the scenes and serves the web page to your browser.</p>
-        <p>The <strong>frontend</strong> is the code that runs directly in your browser, not in the backend. It handles what you see on the screen and how the page responds when you click or type.</p>
-        <p><strong>Example:</strong> When you click <strong>Save</strong> on a web page, the frontend sends the data to the backend, the backend saves it, and then replies back to the frontend that it's done.</p>
-      </details>
+      <p>Python runs the app. Flask is the tool we’ll use to open it in your browser. The AI sets up a separate place for the tools this project uses.</p>
     </div>
 
-    <div class="section">
-      <div class="section-label">💬 Say this to your AI</div>
+    <div class="section prompt-section">
+      <h2 class="section-label">Send this to your AI</h2>
       <div class="prompt-box">
-        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>Let's get the project ready so we can start building the app.
-Please set it up to use Flask, the tool this course chose for the app.
-Give this python project its own separate set of tools, so they don't get mixed up with other projects.
-In simple language, explain what this separate setup is for.</pre>
+        <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Set up Python 3 and Flask for Daily Notes. Give the project its own Python environment and record what it needs to install again later. Reuse any working setup already in this folder.
+Add rules to keep the Python environment, temporary files, secrets and the app’s local database out of Git. Install Flask and pytest in the project environment. Check that both can run. Tell me what you checked. Wait before building the app.</pre>
+        <p class="copy-status" role="status"></p>
       </div>
     </div>
 
     <div class="section">
-      <div class="section-label">✅ Done when…</div>
-      <ul class="checklist" id="checklist-4">
-        <li><input type="checkbox" id="c4-1"><label for="c4-1">The project has its own separate set of tools</label></li>
-        <li><input type="checkbox" id="c4-2"><label for="c4-2">Flask is installed</label></li>
-        <li><input type="checkbox" id="c4-3"><label for="c4-3">I understand (roughly) why the project has its own set of tools</label></li>
+      <h2 class="section-label">Done when…</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c4-1"><label for="c4-1">The AI set up a separate Python environment for Daily Notes</label></li>
+        <li><input type="checkbox" id="c4-2"><label for="c4-2">The AI checked that Flask and pytest work in that environment</label></li>
       </ul>
     </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
 
-    <div class="closing-box">
-      🤖 <strong>Before moving on:</strong> Any questions about the setup?
-      Next, we'll decide what the app should do before asking the AI to build it.
-      You can always ask later too.
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════
-       SLIDE 5 — Keep the Project on Track
-  ══════════════════════════════════════════════════ -->
-  <div class="slide" id="slide-5">
+  <!-- First visible result -->
+  <section class="slide" id="slide-9">
     <div class="slide-header">
-      <span class="slide-emoji">🗺️</span>
-      <h1 class="slide-title">Keep the Project on Track</h1>
-      <p class="slide-concept">Save your progress and decisions so the next AI chat knows where you left off.</p>
+      <span class="slide-emoji" aria-hidden="true">🚀</span>
+      <h1 class="slide-title" tabindex="-1">Open the App in Your Browser</h1>
     </div>
 
     <div class="section explanation">
-      <p>Before asking the AI to build the app, we create two notes that stay with the project:</p>
-      <ul>
-        <li><strong>progress.md</strong> — a checklist of everything we're building, ticked off as we go</li>
-        <li><strong>decisions.md</strong> — a record of <em>why</em> we made certain choices</li>
-      </ul>
-
-      <p>These files make it easier to see what's done and why choices were made, especially when you return to the project or start a new AI chat/session.</p>
-
-      <div class="note-box">
-        💡 <strong>What does <code>.md</code> mean?</strong> Files ending in <code>.md</code> are just plain text note files (Markdown). Both you and the AI can read and update them easily.
-      </div>
-
-      <div class="note-box">
-        💡 <strong>AI Chat/session</strong> is the individual chat conversation you start when you open a new chat. The AI does not automatically remember anything discussed in a previous session.
-      </div>
-
-      <p>You'll also choose whether to use <strong>English</strong> or <strong>Finnish</strong>
-      for the words shown in the app and the explanations the AI leaves in the project files.
-      Either is fine. Decide now and the AI will follow your choice.</p>
-
+      <p>Open the address the AI gives you in a new browser tab. An address starting with <code>http://localhost</code> or <code>http://127.0.0.1</code> points to your own computer. If you need to paste a command, the <strong>terminal</strong> is the window where you run it. In VS Code, open <strong>Terminal → New Terminal</strong>.</p>
+      <p>Leave the app running while you try it. Keep the course tab open too.</p>
     </div>
 
-    <div class="section">
-      <div class="section-label">💬 Say this to your AI</div>
+    <div class="section prompt-section">
+      <h2 class="section-label">Send this to your AI</h2>
       <div class="prompt-box">
-        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>Let's make a simple plan for our app.
-Please create two files in the project folder:
-1. progress.md — a checklist of the work for this app (keeping notes saved,
-   writing a note, seeing all notes, a clean look, automatic checks, deleting
-   a note, and a README), the current status, and what is already done.
-   Only tick an item after I say it works.
-2. decisions.md — a record of the choices made for the app and why. Write in it
-   the tools already chosen for this course: Python, Flask, SQLite, HTML, CSS,
-   and JavaScript for the pages, pytest for automatic checks, and Git and
-   GitHub for saving the work.
-
-Use [ENGLISH / FINNISH — choose one] for the words shown in the app and the
-explanations you leave in the project files. Please record my choice in
-decisions.md too.
-Ask me before saving these files to GitHub.</pre>
+        <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Build the smallest Flask page for Daily Notes. Show “Hello, Daily Notes!” as its heading. If an app already exists, keep it and help me open it as it is.
+Start it so it is only accessible from my computer, use another port if needed and tell me the exact address to open. If you can’t keep it running, tell me where to paste the command, what to paste and what I should see. Wait for me to try it.</pre>
+        <p class="copy-status" role="status"></p>
       </div>
     </div>
 
     <div class="section">
-      <div class="section-label">✅ Done when…</div>
-      <ul class="checklist" id="checklist-5">
-        <li><input type="checkbox" id="c5-1"><label for="c5-1"><code>progress.md</code> created</label></li>
-        <li><input type="checkbox" id="c5-2"><label for="c5-2"><code>decisions.md</code> created</label></li>
-        <li><input type="checkbox" id="c5-3"><label for="c5-3">Language for the app's text chosen (English or Finnish)</label></li>
+      <h2 class="section-label">Done when…</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c8-2"><label for="c8-2">I opened the browser address the AI gave me</label></li>
+        <li><input type="checkbox" id="c8-3"><label for="c8-3">I can see my Daily Notes page</label></li>
       </ul>
     </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
 
-    <div class="closing-box">
-      🤖 <strong>Before moving on:</strong> Any questions about why we plan before coding?
-      Or anything about the files we just created?
-      You can always ask later too.
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════
-       SLIDE 6 — Why Start a Fresh AI Session?
-  ══════════════════════════════════════════════════ -->
-  <div class="slide" id="slide-6">
+  <!-- Guided first change -->
+  <section class="slide" id="slide-heading">
     <div class="slide-header">
-      <span class="slide-emoji">🧠</span>
-      <h1 class="slide-title">Why Start a Fresh AI Session?</h1>
-      <p class="slide-concept">One main change, one focused conversation.</p>
+      <span class="slide-emoji" aria-hidden="true">✏️</span>
+      <h1 class="slide-title" tabindex="-1">Change the Heading</h1>
     </div>
 
     <div class="section explanation">
-      <p>An AI <strong>session</strong> is one chat conversation. When a chat gets long, it can be harder for the AI to keep the current task in focus. Giving each main task its own chat helps keep the conversation focused.</p>
-
-      <p>The tasks in this exercise are small, so you may not need a new session for technical reasons. We still ask you to start a fresh chat because it is useful to practise this habit now, while the project is simple.</p>
-
-      <p>A new chat does not erase the project. The AI won't automatically remember earlier chats, but the saved project files remain. The project notes record earlier decisions and completed work, so the AI can read them and continue from there.</p>
+      <p>Choose a heading you’d like to see, such as <em>My Daily Notes</em>. Ask the AI to change the heading. Then reload the app tab and check that your words appear.</p>
     </div>
 
-    <div class="section">
-      <div class="section-label">✅ Done when…</div>
-      <ul class="checklist" id="checklist-6">
-        <li><input type="checkbox" id="session-1"><label for="session-1">I understand how a focused conversation helps the AI with one main task</label></li>
-        <li><input type="checkbox" id="session-2"><label for="session-2">I understand that a fresh chat does not start the project over</label></li>
-      </ul>
-    </div>
-
-    <div class="closing-box">
-      🤖 <strong>Before moving on:</strong> Any questions about why a fresh AI chat can help?
-      You can always ask later too.
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════
-       SLIDE 7 — Create a Project Skill
-  ══════════════════════════════════════════════════ -->
-  <div class="slide" id="slide-7">
-    <div class="slide-header">
-      <span class="slide-emoji">🧠</span>
-      <h1 class="slide-title">Create a Project Skill</h1>
-      <p class="slide-concept">A guide to help future AI chats work on this project.</p>
-    </div>
-
-    <div class="section explanation">
-      <p>Before building the app, we'll create a <strong>project skill</strong>: a saved guide that future AI chats can follow when implementing this project further.</p>
-    </div>
-
-    <div class="section">
-      <div class="section-label">💬 Ask your AI to create the skill</div>
-      <div class="prompt-box">
-        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>Please create a SKILL.md for future AI chats about this project.
-Make sure the AI uses it whenever it helps with the project.
-
-Check which AI assistant is being used now. Save the guide in the format
-and location supported by that tool, so it is automatically available in
-future AI sessions. Do not ask me to choose a folder or type a file path.
-Verify that the guide will be discovered automatically and use a different
-tool-specific location if the tool requires one.
-
-The guide should say that:
-- this project is for someone new to making apps
-- the app should let me write notes, see them with the date, and delete them
-- explanations should be short, clear, and encouraging
-- the AI should do the coding; I should not have to write code myself
-- choices already recorded in decisions.md should be followed
-- progress.md should be checked before work and updated when work is finished
-- right after building a new feature, automatically add and run automatic checks (module tests) for it and confirm they pass
-- when a change is ready, give me simple steps to try it in the app, then wait for me to say whether it works
-- always suggest saving a ready feature to GitHub, then wait for my answer. Don't ask me about commits or pushes; saving means a commit and push to GitHub.
-- only do what my current message asks; do not start the next task in progress.md, add extra features, or make unrelated changes. If you notice something else worth doing, suggest it and wait for my answer
-- only mark an item in progress.md as complete after I say it works
-
-Briefly explain what you created. Ask me before saving the guide to GitHub.</pre>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-label">✅ Done when…</div>
-      <ul class="checklist" id="checklist-7">
-        <li><input type="checkbox" id="c6-1"><label for="c6-1">The Daily Notes project skill is created</label></li>
-      </ul>
-    </div>
-
-    <div class="session-box">
-      <p style="margin:0 0 8px;font-weight:700;color:#7c3aed;">🔴 Finish the skill, then start a fresh AI chat</p>
-      <p style="margin:0 0 8px;color:#555;font-size:0.85rem;">Once the AI has created the skill, open a fresh chat. On the next slide, copy the ready-made message, paste it into the chat, and send it.</p>
-    </div>
-
-    <div class="closing-box">
-      🤖 <strong>Before moving on:</strong> Any questions about what the skill does?
-      It is a starting point you can update later as the project grows.
-      You can always ask later too.
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════
-       SLIDE 8 — Project Structure
-  ══════════════════════════════════════════════════ -->
-  <div class="slide" id="slide-8">
-    <div class="slide-header">
-      <span class="slide-emoji">🏗️</span>
-      <h1 class="slide-title">Set Up the Project Folders</h1>
-      <p class="slide-concept">Create a clear folder structure before building the app.</p>
-    </div>
-
-    <div class="section explanation">
-      <p>Before building any features, we'll create a clean set of folders and starter files. This gives every part of the app a clear home and makes the project easy to return to later.</p>
-    </div>
-
-    <div class="section">
-      <div class="section-label">💬 Say this to your AI</div>
-      <div class="prompt-box">
-        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>Please set up a clean folder and file structure for this project so 
-everything has a clear place before we start building.
-
-Use your judgment and follow the choices in decisions.md and SKILL.md.
-Don't ask me to choose technical details.
-
-Keep SKILL.md and the two project notes (progress.md and decisions.md)
-unchanged.
-Create the folders and empty starter files the app will need — for the app
-itself, the pages and visual design, and automated checks — but don't build
-any features of the app yet.
-
-Briefly explain what the main folders and files are for in plain language.
-Ask me before saving these changes to GitHub.</pre>
-      </div>
-    </div>
-
-    <div class="section explanation">
-      <p>The project will contain a saved guide (SKILL.md), notes about our progress and choices, the app itself, and simple checks to help us see if it works.</p>
-      <p>The AI will choose the technical file names and organize them for you. You don't need to memorize or understand them.</p>
-      <details>
-        <summary>Curious what the project's files might look like? (Optional)</summary>
-        <pre>daily-notes/
-├── .github/
-│   └── skills/
-│       └── daily-notes-project/
-│           └── SKILL.md
-├── app/
-│   ├── __init__.py      ← marks this folder as part of the app
-│   ├── routes.py        ← decides what happens when a page opens
-│   ├── models.py        ← describes how notes are stored
-│   ├── templates/
-│   │   └── index.html   ← the page the user sees
-│   └── static/
-│       ├── style.css    ← the visual design
-│       └── app.js       ← the interactive behaviour
-├── tests/
-│   └── test_app.py      ← automated tests
-├── run.py               ← starts the app
-├── requirements.txt     ← lists all Python packages used
-├── progress.md
-└── decisions.md</pre>
-        <div class="note-box">
-          💡 <strong>The folder path is only an example.</strong> This example shows a
-          skill under <code>.github/skills</code>, which may be the right location
-          for GitHub Copilot. Other AI assistants can require a different
-          folder. The AI should detect your environment, choose its supported
-          location, and save the skill so it is loaded automatically in future
-          sessions. You do not need to type or manage the path yourself.
-        </div>
-      </details>
-    </div>
-
-    <div class="section">
-      <div class="section-label">✅ Done when…</div>
-      <ul class="checklist" id="checklist-8">
-        <li><input type="checkbox" id="c7-1"><label for="c7-1">The project folders and starter files are created</label></li>
-        <li><input type="checkbox" id="c7-2"><label for="c7-2">The AI explained what the main folders and files are for</label></li>
-        <li><input type="checkbox" id="c7-3"><label for="c7-3">The changes were saved to GitHub only after I approved</label></li>
-      </ul>
-    </div>
-
-    <div class="closing-box">
-      🤖 <strong>Before moving on:</strong> Any questions about the project folders and files?
-      It might feel like a lot of files — but you won't need to touch most of them directly. You can always ask later too.
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════
-       SLIDE 9 — App is Alive
-  ══════════════════════════════════════════════════ -->
-  <div class="slide" id="slide-9">
-    <div class="slide-header">
-      <span class="slide-emoji">🚀</span>
-      <h1 class="slide-title">Open the App in Your Browser</h1>
-      <p class="slide-concept">First, let's see the app on your screen.</p>
-    </div>
-
-    <div class="section explanation">
-      <p>Before adding anything new, we want to make sure the app can <em>start</em>.
-      We'll put a simple message on the screen to confirm everything works.</p>
-
-      <p>This is commonly called <strong>"Hello World"</strong> — a simple first thing to try with a new app. It shows that the app has started and can display a message.</p>
-
-      <p>After the AI prepares the app, it will tell you exactly what to type in the terminal (the command box in your editor or computer) to start it — or it can start the app for you.
-      You'll then open the address the AI gives you in your browser to see the result.
-      It usually looks like <code>http://localhost:5000</code>.</p>
-
-      <div class="note-box">
-        💡 <strong>What is <code>localhost:5000</code>?</strong> <code>localhost</code> means your own computer. The app runs privately on your machine — only you can see it, not anyone on the internet. The number at the end can be different on your computer (for example, on a Mac the number 5000 is sometimes already in use). Always use the address the AI gives you.
-      </div>
-
-      <div class="note-box">
-        💡 <strong>From now on:</strong> after the AI changes the app, it will give you simple steps to try it. If it works, the AI will ask before saving the changes to GitHub. Nothing is saved until you agree.
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-label">💬 Say this to your AI</div>
-      <div class="prompt-box">
-        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>Please get the app ready to open in my browser and show the words
-"Hello, Daily Notes!" on the page.
-Tell me exactly what I need to do to start the app and which address to open.
-If the usual address is already in use on my computer, choose a free one.
-Keep it simple for now — we'll add more later.</pre>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-label">✅ Done when…</div>
-      <ul class="checklist" id="checklist-9">
-        <li><input type="checkbox" id="c8-1"><label for="c8-1">The AI has prepared the app</label></li>
-        <li><input type="checkbox" id="c8-2"><label for="c8-2">I've typed what the AI told me to type</label></li>
-        <li><input type="checkbox" id="c8-3"><label for="c8-3">I can see "Hello, Daily Notes!" in my browser</label></li>
-        <li><input type="checkbox" id="c8-4"><label for="c8-4">I tried the app and approved saving the changes to GitHub</label></li>
-      </ul>
-    </div>
-
-    <div class="closing-box">
-      🤖 <strong>Before moving on:</strong> Your app is open in the browser!
-      Any questions before we make sure your notes stay saved?
-      You can always ask later too.
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════
-       SLIDE 10 — The Data Layer
-  ══════════════════════════════════════════════════ -->
-  <div class="slide" id="slide-10">
-    <div class="slide-header">
-      <span class="slide-emoji">🗄️</span>
-      <h1 class="slide-title">Keep Notes Saved</h1>
-      <p class="slide-concept">Make sure your notes are still here when you come back.</p>
-    </div>
-
-    <div class="session-box">
-      <p style="margin:0 0 8px;font-weight:700;color:#7c3aed;">🔴 Start a fresh AI chat for this major part</p>
-      <p style="margin:0 0 8px;color:#555;font-size:0.85rem;">Copy the message in the “Say this to your AI” box below, paste it into your new chat, and send it.</p>
-    </div>
-
-    <div class="section explanation">
-      <p>Without a safe place to keep them, your notes would disappear when you close the app. We'll ask the AI to make sure your notes are still there when you come back.</p>
-
-      <p>Your notes will be kept in a file (=SQLite database) on your computer. You don't need to install or open a separate program to use this file.</p>
-
-      <p>You don't need to know how this works behind the scenes. Just ask the AI to set it up for you.</p>
-
-      <div class="note-box">
-        💡 <strong>What is a database?</strong> It's simply the place (in this case, a file on your computer) where the app stores your notes so they stay saved between visits.
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-label">💬 Say this to your AI</div>
-      <div class="prompt-box">
-        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>Let's make sure the app can save my notes.
-Please create the database the app needs so my notes are permanently saved.
-In simple words, explain how my notes will be kept safe.</pre>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-label">✅ Done when…</div>
-      <ul class="checklist" id="checklist-10">
-        <li><input type="checkbox" id="c10-1"><label for="c10-1">The AI set up the place where my notes will be kept</label></li>
-        <li><input type="checkbox" id="c10-2"><label for="c10-2">I understand (roughly) how the app remembers my notes</label></li>
-        <li><input type="checkbox" id="c10-3"><label for="c10-3"><code>progress.md</code> updated</label></li>
-        <li><input type="checkbox" id="c10-save"><label for="c10-save">The changes were saved to GitHub only after I approved</label></li>
-      </ul>
-    </div>
-
-    <div class="closing-box">
-      🤖 <strong>Before moving on:</strong> Any questions about where your notes are saved?
-      Next, we'll add the ability to save a note.
-      You can always ask later too.
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════
-       SLIDE 11 — Feature: Write a Note
-  ══════════════════════════════════════════════════ -->
-  <div class="slide" id="slide-11">
-    <div class="slide-header">
-      <span class="slide-emoji">✍️</span>
-      <h1 class="slide-title">Write a Note</h1>
-      <p class="slide-concept">The AI adds this, then guides you through a quick try.</p>
-    </div>
-
-    <div class="session-box">
-      <p style="margin:0 0 8px;font-weight:700;color:#7c3aed;">🔴 Start a fresh AI chat for this major part</p>
-      <p style="margin:0 0 8px;color:#555;font-size:0.85rem;">Copy the message in the “Say this to your AI” box below, paste it into your new chat, and send it.</p>
-    </div>
-
-    <div class="section explanation">
-      <p>Here we'll add a place where you can write a note and a button to save it.</p>
-    </div>
-
-    <div class="section">
-      <div class="section-label">💬 Say this to your AI</div>
-      <div class="prompt-box">
-        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>Let's add a way for me to write and save a note.
-Please add:
-1. A place on the page where I can write a note
-2. A "Save Note" button that saves my note in the database we set up
-3. A short confirmation message that appears after saving (e.g. "Note saved! ✓")
-
-Make it simple and clean.</pre>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-label">✅ Done when…</div>
-      <ul class="checklist" id="checklist-11">
-        <li><input type="checkbox" id="c11-1"><label for="c11-1">A place to write a note and "Save Note" button appear in the browser</label></li>
-        <li><input type="checkbox" id="c11-2"><label for="c11-2">I've typed a note and saved it successfully</label></li>
-        <li><input type="checkbox" id="c11-3"><label for="c11-3">The confirmation message appeared</label></li>
-        <li><input type="checkbox" id="c11-4"><label for="c11-4"><code>progress.md</code> updated</label></li>
-        <li><input type="checkbox" id="c11-save"><label for="c11-save">The changes were saved to GitHub only after I approved</label></li>
-      </ul>
-    </div>
-
-    <div class="closing-box">
-      🤖 <strong>Before moving on:</strong> You just added the first thing to your app!
-      Any questions, or anything that felt off? We'll build on this next.
-      You can always ask later too.
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════
-       SLIDE 12 — See All Notes
-  ══════════════════════════════════════════════════ -->
-  <div class="slide" id="slide-12">
-    <div class="slide-header">
-      <span class="slide-emoji">📋</span>
-      <h1 class="slide-title">See All Notes</h1>
-      <p class="slide-concept">What's the point of saving notes if you can't see them?</p>
-    </div>
-
-    <div class="session-box">
-      <p style="margin:0 0 8px;font-weight:700;color:#7c3aed;">🔴 Start a fresh AI chat for this major part</p>
-      <p style="margin:0 0 8px;color:#555;font-size:0.85rem;">Copy the message in the “Say this to your AI” box below, paste it into your new chat, and send it.</p>
-    </div>
-
-    <div class="section explanation">
-      <p>We can save notes — but right now they disappear from view after saving.
-      Let's make them show up on the page.</p>
-
-      <p>The list will show notes you've already saved and update as soon as you save a new one.</p>
-    </div>
-
-    <div class="section">
-      <div class="section-label">💬 Say this to your AI</div>
-      <div class="prompt-box">
-        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>Please show all my saved notes on the page.
-Show the text of each note and when I saved it.
-When I save a new note, show it in the list right away.</pre>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-label">✅ Done when…</div>
-      <ul class="checklist" id="checklist-12">
-        <li><input type="checkbox" id="c12-1"><label for="c12-1">A notes list appears on the page</label></li>
-        <li><input type="checkbox" id="c12-2"><label for="c12-2">Previously saved notes are visible</label></li>
-        <li><input type="checkbox" id="c12-3"><label for="c12-3">New notes appear in the list immediately after saving</label></li>
-        <li><input type="checkbox" id="c12-6"><label for="c12-6">My notes are still there after I stop and restart the app</label></li>
-        <li><input type="checkbox" id="c12-4"><label for="c12-4"><code>progress.md</code> updated</label></li>
-        <li><input type="checkbox" id="c12-save"><label for="c12-save">The changes were saved to GitHub only after I approved</label></li>
-      </ul>
-    </div>
-
-    <div class="closing-box">
-      🤖 <strong>Before moving on:</strong> The app is starting to feel real!
-      Any questions before we make the app look better?
-      You can always ask later too.
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════
-       SLIDE 13 — Feature: The Look
-  ══════════════════════════════════════════════════ -->
-  <div class="slide" id="slide-13">
-    <div class="slide-header">
-      <span class="slide-emoji">🎨</span>
-      <h1 class="slide-title">Make the App Look Better</h1>
-      <p class="slide-concept">Functionality is great. Looking good feels even better.</p>
-    </div>
-
-    <div class="session-box">
-      <p style="margin:0 0 8px;font-weight:700;color:#7c3aed;">🔴 Start a fresh AI chat for this major part</p>
-      <p style="margin:0 0 8px;color:#555;font-size:0.85rem;">Copy the message in the “Say this to your AI” box below, paste it into your new chat, and send it.</p>
-    </div>
-
-    <div class="section explanation">
-      <p>The app works. Now we'll improve how it looks and make sure it's easy to use on a phone.</p>
-
-      <p>The message below already gives the AI a clear style to use: clean and minimal, with readable text and a calm colour accent. You don't need to choose anything first; you can add your own preference if you want.</p>
-
-      <p>It should also work on a phone — you can check by making your browser window narrow.</p>
-    </div>
-
-    <div class="section">
-      <div class="section-label">💬 Say this to your AI</div>
-      <div class="prompt-box">
-        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>Please give the app a clean, simple look.
-Use a light background, a calm colour accent for buttons, readable text, and comfortable spacing.
-Make it easy to read on both a computer and a phone.</pre>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-label">✅ Done when…</div>
-      <ul class="checklist" id="checklist-13">
-        <li><input type="checkbox" id="c13-1"><label for="c13-1">The app looks clearly different and better</label></li>
-        <li><input type="checkbox" id="c13-2"><label for="c13-2">It is easy to use on a phone</label></li>
-        <li><input type="checkbox" id="c13-3"><label for="c13-3"><code>progress.md</code> updated</label></li>
-        <li><input type="checkbox" id="c13-save"><label for="c13-save">The changes were saved to GitHub only after I approved</label></li>
-      </ul>
-    </div>
-
-    <div class="closing-box">
-      🤖 <strong>Before moving on:</strong> Happy with the look?
-      If you'd like anything changed, just tell me.
-      When you're satisfied, we'll review the automatic checks that make sure the app keeps working.
-      You can always ask later too.
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════
-       SLIDE 14 — AI Writes the Tests
-  ══════════════════════════════════════════════════ -->
-  <div class="slide" id="slide-14">
-    <div class="slide-header">
-      <span class="slide-emoji">🧪</span>
-      <h1 class="slide-title">Check That the App Works</h1>
-      <p class="slide-concept">Simple checks that help catch problems after changes.</p>
-    </div>
-
-    <div class="session-box">
-      <p style="margin:0 0 8px;font-weight:700;color:#7c3aed;">🔴 Start a fresh AI chat for this major part</p>
-      <p style="margin:0 0 8px;color:#555;font-size:0.85rem;">Copy the message in the “Say this to your AI” box below, paste it into your new chat, and send it.</p>
-    </div>
-
-    <div class="section explanation">
-      <p>Thanks to the project skill you created earlier, the AI has been adding automatic checks (module tests) as you built each feature. These checks run on their own and report whether something is wrong.</p>
-
-      <p>If a later change causes a problem, one of these checks may catch it before someone using the app does. Let's review all the checks we have so far and make sure nothing is missing.</p>
-
-      <div class="note-box">
-        📌 You don't need to create these checks yourself.
-        The AI adds and runs them automatically after each feature. Your job is to understand <strong>why they help</strong>,
-        not how they work behind the scenes.
-      </div>
-
-      <p>Watch what the AI does and read its simple explanation of what each check looks for.</p>
-    </div>
-
-    <div class="section">
-      <div class="section-label">💬 Say this to your AI</div>
-      <div class="prompt-box">
-        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>Please run all the automatic checks we have so far and tell me whether 
-they pass.
-Make sure saving a note and showing all saved notes are both covered — add any missing check if needed.
-Explain in one short, simple sentence what each check does.</pre>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-label">✅ Done when…</div>
-      <ul class="checklist" id="checklist-14">
-        <li><input type="checkbox" id="c14-1"><label for="c14-1">The app has automatic checks for saving and showing notes</label></li>
-        <li><input type="checkbox" id="c14-2"><label for="c14-2">All automatic checks pass ✓</label></li>
-        <li><input type="checkbox" id="c14-3"><label for="c14-3">I understand (roughly) what each check is looking for</label></li>
-        <li><input type="checkbox" id="c14-4"><label for="c14-4"><code>progress.md</code> updated</label></li>
-        <li><input type="checkbox" id="c14-save"><label for="c14-save">The changes were saved to GitHub only after I approved</label></li>
-      </ul>
-    </div>
-
-    <div class="closing-box">
-      🤖 <strong>Before moving on:</strong> All the checks passed.
-      Any questions about these checks? They can be useful in other projects too.
-      You can always ask later too.
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════
-       SLIDE 15 — Feature: Delete a Note
-  ══════════════════════════════════════════════════ -->
-  <div class="slide" id="slide-15">
-    <div class="slide-header">
-      <span class="slide-emoji">🗑️</span>
-      <h1 class="slide-title">Delete a Note</h1>
-      <p class="slide-concept">Your turn to ask the AI for a new feature.</p>
-    </div>
-
-    <div class="session-box">
-      <p style="margin:0 0 8px;font-weight:700;color:#7c3aed;">🔴 Start a fresh AI chat and write your own message</p>
-      <p style="margin:0 0 8px;color:#555;font-size:0.85rem;">There is no ready-made prompt on this slide. This time, your exercise is to explain the feature to the AI yourself.</p>
-    </div>
-
-    <div class="section explanation">
-      <p><strong>Your exercise:</strong> Ask the AI to add a way for someone using your app to delete a saved note.</p>
-
-      <p>Write the message in your own words. A good message tells the AI:</p>
-      <ul>
-        <li>what the user should be able to do and see</li>
-        <li>what should happen on the page after deleting a note</li>
-        <li>how the user knows that deleting worked</li>
-      </ul>
-      <details>
-        <summary>Stuck? See an example message (Optional)</summary>
+    <details class="section deeper-box">
+      <summary>Need a starting message?</summary>
+      <p>Replace <code>[MY HEADING]</code> with the words you chose.</p>
+      <div class="section prompt-section">
         <div class="prompt-box">
-          <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-          <pre>Please add a way for me to delete a note.
-Each note in the list should have a "Delete" button.
-When I click it, the note should disappear from the page right away
-and should not come back after I restart the app.</pre>
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+          <pre>Change the heading on the Daily Notes page to “[MY HEADING]”. Keep the rest of the page as it is. Tell me how to see the change.</pre>
+          <p class="copy-status" role="status"></p>
         </div>
-      </details>
-    </div>
+      </div>
+    </details>
 
     <div class="section">
-      <div class="section-label">✅ Done when…</div>
-      <ul class="checklist" id="checklist-15">
-        <li><input type="checkbox" id="delete-1"><label for="delete-1">A note can be deleted successfully in the app</label></li>
-        <li><input type="checkbox" id="delete-2"><label for="delete-2">Deleted notes disappear from the page and are no longer saved</label></li>
-        <li><input type="checkbox" id="delete-3"><label for="delete-3">The AI checked that deleting a note works by writing tests for this feature</label></li>
-        <li><input type="checkbox" id="delete-4"><label for="delete-4"><code>progress.md</code> is updated to mark this change complete</label></li>
-        <li><input type="checkbox" id="delete-5"><label for="delete-5">The changes were saved to GitHub only after I approved</label></li>
+      <h2 class="section-label">Done when…</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" id="heading-checked"><label for="heading-checked">I requested a change and can see the heading I chose</label></li>
       </ul>
     </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
 
-    <div class="closing-box">
-      🤖 <strong>Before moving on:</strong> Once deleting a note works and you've approved saving the changes, we'll prepare the final project handoff.
-      You can always ask later too.
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════
-       SLIDE 16 — Wrap It Up
-  ══════════════════════════════════════════════════ -->
-  <div class="slide" id="slide-16">
+  <!-- Progress and decisions -->
+  <section class="slide" id="slide-5">
     <div class="slide-header">
-      <span class="slide-emoji">📦</span>
-      <h1 class="slide-title">Wrap It Up</h1>
-      <p class="slide-concept">Final cleanup — a README and one last save.</p>
-    </div>
-
-    <div class="session-box">
-      <p style="margin:0 0 8px;font-weight:700;color:#7c3aed;">🔴 Start a fresh AI chat for this major part</p>
-      <p style="margin:0 0 8px;color:#555;font-size:0.85rem;">Copy the message in the “Say this to your AI” box below, paste it into your new chat, and send it.</p>
+      <span class="slide-emoji" aria-hidden="true">🗺️</span>
+      <h1 class="slide-title" tabindex="-1">Keep the Project on Track</h1>
     </div>
 
     <div class="section explanation">
-      <p>By now, you've implemented and tested each feature of the app yourself and saved the changes to GitHub.</p>
-
-      <p>What's left is a final <strong>cleanup</strong>:
-      a README that explains the project to anyone who finds it on GitHub,
-      and a final update to progress.md to mark everything as complete.</p>
-
-      <div class="note-box">
-        💡 The README is a short guide to the project. It explains what the app does and how to run it.
-      </div>
+      <p>Save two text files in the project. <code>progress.md</code> says what works and what comes next. <code>decisions.md</code> records choices and why you made them.</p>
+      <p>The message uses English for app text, code comments and project notes. Change <strong>English</strong> to <strong>Finnish</strong> if you prefer.</p>
     </div>
 
-    <div class="section">
-      <div class="section-label">💬 Say this to your AI</div>
+    <div class="section prompt-section">
+      <h2 class="section-label">Send this to your AI</h2>
       <div class="prompt-box">
-        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>Please write a short README.md for someone who finds this project 
-from GitHub.
-Explain what the app does and how to start using it. Also briefly tell the technologies used in the project.
-Then mark everything as complete in progress.md.
-Ask me before saving these changes to GitHub. After saving, confirm that GitHub is up to date.</pre>
+        <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Create or update progress.md and decisions.md. I’ve opened the app and checked my heading change.
+In progress.md, keep a checklist for setup, local storage, writing, listing and deleting notes, the design, testing and the final README. Record what I’ve confirmed and what comes next.
+In decisions.md, record the tools and why they’re used: Python 3 with Flask, SQLite, HTML and CSS with plain JavaScript and fetch(), pytest, and Git with GitHub if available. Use English for app text, comments and project notes. Ask only about choices I need to make.</pre>
+        <p class="copy-status" role="status"></p>
       </div>
     </div>
 
     <div class="section">
-      <div class="section-label">✅ Done when…</div>
-      <ul class="checklist" id="checklist-16">
-        <li><input type="checkbox" id="c16-1"><label for="c16-1"><code>README.md</code> written and saved to GitHub with my approval</label></li>
-        <li><input type="checkbox" id="c16-2"><label for="c16-2"><code>progress.md</code> marked complete and saved with my approval</label></li>
-        <li><input type="checkbox" id="c16-3"><label for="c16-3">I checked GitHub in the browser — it's all there</label></li>
+      <h2 class="section-label">Done when…</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c5-1"><label for="c5-1">I can find progress.md in my project</label></li>
+        <li><input type="checkbox" id="c5-2"><label for="c5-2">I can find decisions.md and my language choice</label></li>
       </ul>
     </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
 
-    <div class="closing-box">
-      🤖 <strong>Before moving on:</strong> GitHub has the finished project, saved with your approval.
-      Any last questions? Then let's celebrate what you've built! 🎉
-      You can always ask later too.
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════
-       SLIDE 17 — You Did It!
-  ══════════════════════════════════════════════════ -->
-  <div class="slide" id="slide-17">
+  <!-- Local versions -->
+  <section class="slide" id="slide-2">
     <div class="slide-header">
-      <span class="slide-emoji">🏆</span>
-      <h1 class="slide-title">You Did It!</h1>
-      <p class="slide-concept">Your Daily Notes app is complete.</p>
+      <span class="slide-emoji" aria-hidden="true">💾</span>
+      <h1 class="slide-title" tabindex="-1">Save a Local Version with Git</h1>
     </div>
 
     <div class="section explanation">
-      <p>You built Daily Notes with help from AI. Along the way, you planned the app, tried each part, and approved what was saved.</p>
-
-      <p><strong>Here's what you built:</strong></p>
       <ul>
-        <li>✅ Created an online copy of the project on GitHub</li>
-        <li>✅ Prepared the tools the app needs</li>
-        <li>✅ Organized the project files</li>
-        <li>✅ Added three useful features to the app, one at a time</li>
-        <li>✅ Improved how the app looks</li>
-        <li>✅ Added simple automatic checks to help catch problems</li>
-        <li>✅ Saved the finished work to GitHub (it's still private in there, so only you can see it)</li>
+        <li><strong>Save a file</strong> keeps the latest edit on your computer. The AI does this while it works.</li>
+        <li>A <strong>commit</strong> records a version of your project in Git on your computer.</li>
+        <li>A <strong>push</strong> sends commits to GitHub, an online place for project files. You’ll choose whether to do that separately.</li>
       </ul>
-
-      <p><strong>Here's what you learned:</strong></p>
-      <ul>
-        <li>🤖 How to guide an AI to build an app</li>
-        <li>📋 How to decide what an app should do before asking AI to build it</li>
-        <li>🔁 How to make small changes and check each one</li>
-        <li>🧪 Why automatic checks are useful (and that the AI can make them)</li>
-        <li>💾 How to keep code safe in GitHub and save changes there</li>
-      </ul>
-
-      <p><strong>What's next?</strong> You can:</p>
-      <ul>
-        <li>Add something new — just ask the AI</li>
-        <li>Share the GitHub link with someone (first change your GitHub project from Private to Public in its settings)</li>
-        <li>Start another project using the same steps (OR, take a look at the next slide!)</li>
-      </ul>
-
     </div>
 
-    <div class="section">
-      <div class="section-label">💬 Ask your AI for what comes next</div>
+    <p class="note-box"><span aria-hidden="true">💡</span> <strong>Local save only.</strong> Nothing is uploaded to github.com in this step.</p>
+
+    <div class="section prompt-section">
+      <h2 class="section-label">Send this to your AI</h2>
       <div class="prompt-box">
-        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>We've finished the app!
-What are three useful things I could add next, from easiest to hardest?</pre>
+        <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Save a Git version of the working app and the project notes on this computer. Use the Git history already in this folder, or set up Git here if needed. If Git is tracking a larger folder that contains this project, stop and tell me.
+Check the files you will save. Leave out the Python environment, temporary files, secrets and any local notes database. If Git needs my name or email, ask me. Tell me the name of the version you saved. Keep this step local.</pre>
+        <p class="copy-status" role="status"></p>
       </div>
     </div>
 
     <div class="section">
-      <div class="section-label">✅ Done when…</div>
-      <ul class="checklist" id="checklist-17">
-        <li><input type="checkbox" id="c17-1"><label for="c17-1">I feel proud 🎉</label></li>
+      <h2 class="section-label">Done when…</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" id="local-commit"><label for="local-commit">The AI told me which version it saved on my computer</label></li>
       </ul>
     </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
 
-    <div class="closing-box">
-      🤖 <strong>Your Daily Notes app is complete.</strong> One final lesson remains.
-      You can always ask later too.
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════
-       SLIDE 18 — Plan Ahead
-  ══════════════════════════════════════════════════ -->
-  <div class="slide" id="slide-18">
+  <!-- Optional GitHub account step -->
+  <section class="slide" id="slide-3">
     <div class="slide-header">
-      <span class="slide-emoji">🔭</span>
-      <h1 class="slide-title">Plan Ahead</h1>
-      <p class="slide-concept">See the whole application before building its parts.</p>
+      <span class="slide-emoji" aria-hidden="true">☁️</span>
+      <h1 class="slide-title" tabindex="-1">Create a Private GitHub Repository</h1>
     </div>
 
     <div class="section explanation">
-      <p>In this course, we intentionally planned and built the application <strong>one small step at a time</strong>. That made it easier to understand each decision, try it, and continue safely.</p>
-
-      <p>For your next application, a better starting point is to <strong>plan the whole application at once, as far ahead as possible</strong>. The AI can turn that overview into small, ordered phases. Each phase should still be small enough to finish and check in one AI session.</p>
-
-      <div class="note-box">
-        💡 <strong>Plan big. Build small.</strong> One detailed message can create the complete plan. Then build and test one phase at a time instead of asking the AI to do the entire application in one attempt.
-      </div>
-
-      <p>A good plan includes the application's purpose, everything it should do, the tools to use, the project files, important decisions, and how each phase will be tested. It also tells the AI how to continue in a fresh chat without forgetting what has already been done.</p>
-
-      <div class="note-box">
-        💡 <strong>About the template prompt below:</strong> It also asks for browser tests with Playwright, which weren't needed earlier in this course. They check the app by using it like a real person, in addition to the module tests you already know. You don't need to know them — they are there so the AI builds even stronger automatic checks for your next project.
-      </div>
+      <p>GitHub is optional. You can keep saving versions on your computer, just like in the previous step. If you choose that, skip the steps below, tick the box and select <strong>Next</strong>.</p>
+      <p>A <strong>repository</strong> on GitHub is a place to keep your project files and saved versions online. Choose <strong>Private</strong> to limit who can see them.</p>
+      <ol>
+        <li>Sign in to <a href="https://github.com/new" target="_blank" rel="noopener noreferrer">GitHub’s new repository page</a>.</li>
+        <li>Name the repository <code>daily-notes</code> and set visibility to <strong>Private</strong>.</li>
+        <li>Leave the README, <code>.gitignore</code> and license options off. You already have a local version to send.</li>
+        <li>Select <strong>Create repository</strong> and copy the address from your browser. If you already have a private repository for this project, use its address.</li>
+      </ol>
     </div>
 
     <div class="section">
-      <div class="section-label">💬 Copy this longer prompt to plan a whole application</div>
-      <div class="prompt-box">
-        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>I want to create a simple personal notes web application 
-called Daily Notes.
-It must let me write a note, see all saved notes with their dates, and delete
-a note. It must look clean and work on a phone as well as a computer.
-
-This message is for planning only. Do not build the application yet.
-First make one complete, ordered plan for the whole application. Look ahead
-as far as possible so the early choices support all later features and do not
-need to be redone.
-
-Use these choices:
-- Python for the application
-- Flask to run the application
-- SQLite to save notes permanently
-- regular HTML, CSS, and JavaScript for the pages and buttons
-- pytest for the automatic tests
-- Python and Playwright for testing the application in a browser
-- Git and GitHub for saving versions of the project
-
-Plan the project so that a beginner can review and try it. Use plain language,
-short explanations, and no unnecessary technical detail. Keep the words shown
-in the application, the code comments, and the project notes in [ENGLISH /
-FINNISH — choose one].
-
-The plan must include:
-1. decisions.md, which records the important choices and why we made them.
-2. progress.md, which lists every phase and subphase, the current application
-   status, what was completed in the current AI session, and the exact next
-   subphase. Update it at the end of every AI session so the next session can
-   continue without relying on the previous chat. Only mark a subphase
-   complete after I confirm that it works.
-3. The project's saved AI skill or agent instruction file, which tells future
-   AI chats to read progress.md and decisions.md before working; follow the
-   recorded choices;
-   explain things in short, beginner-friendly steps; do the coding for me;
-   ask me to try each change; and ask for my approval before saving to GitHub.
-   Check which AI tool and agent are being used now. Save the skill or
-   instruction file in the format and location supported by that tool so it
-   will be discovered and loaded automatically in future AI sessions. Do not
-   give me a fixed path to follow. If another agent needs a different location,
-   choose and verify the location it supports.
-4. A clear project folder and file structure.
-5. Setup instructions for opening and running the application.
-6. A complete implementation plan for the project setup, saving a note,
-   showing saved notes, deleting a note, mobile-friendly styling, and final
-   documentation. You decide how to divide this work into phases and
-   subphases. Each subphase must be small enough to complete, test, explain,
-   and review in one AI session. If a subphase is too large, split it further.
-   Number the phases and subphases and show what each one depends on. For
-   every subphase, state:
-   - the exact goal
-   - the files likely to change
-   - the module tests to add or update
-   - how I will try it
-   - what must be true before the subphase is considered complete
-7. In every subphase, focused module tests that check the behavior added in
-   that subphase. Include both a successful case and useful failure or edge
-   cases.
-8. For every feature, end-to-end browser tests written in Python with
-   Playwright, in addition to the module tests. The browser tests must open the
-   running application and use it like a real person, including both the
-   successful path and useful failure or edge cases.
-9. A short manual check I can do in the application after each subphase.
-10. A pause after each subphase while I try it and report what happened. The AI
-   must not continue to the next subphase until I approve.
-11. A clear verification step and a separate GitHub save step for each
-    completed subphase, after my approval.
-
-Keep the phases in the safest order so that later work builds on tested work.
-Do not combine unrelated features into the same phase. Show which phase can be
-the first task for a fresh AI chat and how that chat should use progress.md,
-decisions.md, and the saved project skill.
-
-Before creating anything, show me the complete plan and ask me to review it.
-Tell me about any important choice that is missing. After I approve the plan,
-wait for my approval before creating files or saving anything to GitHub.</pre>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-label">✅ Done when…</div>
-      <ul class="checklist" id="checklist-18">
-        <li><input type="checkbox" id="c18-1"><label for="c18-1">I understand why it helps to plan the whole application first</label></li>
-        <li><input type="checkbox" id="c18-2"><label for="c18-2">I understand why the complete plan is split into small phases</label></li>
-        <li><input type="checkbox" id="c18-3"><label for="c18-3">I know to test, review, and approve each phase before continuing</label></li>
+      <h2 class="section-label">Done when…</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" id="github-choice"><label for="github-choice">I copied my project’s GitHub address, or I chose to keep my work on my computer</label></li>
       </ul>
     </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
 
-    <div class="closing-box">
-      🤖 <strong>The course is complete.</strong> You now have two useful habits:
-      plan the whole application, then build and test it in small steps.
-      Any questions before we move on? You can always ask later too.
+  <!-- One first upload or local route -->
+  <section class="slide" id="slide-publish">
+    <div class="slide-header">
+      <span class="slide-emoji" aria-hidden="true">⬆️</span>
+      <h1 class="slide-title" tabindex="-1">Send a Version to GitHub</h1>
     </div>
-  </div>
 
-  <!-- NAVIGATION -->
-  <div id="nav">
-    <button class="nav-btn" id="btn-back" onclick="goBack()">← Back</button>
-    <span id="checklist-hint"></span>
-    <button class="nav-btn" id="btn-next" onclick="goNext()">Next →</button>
-  </div>
+    <div class="section explanation">
+      <p>To keep your work on your computer, open <strong>Keep my work on this computer</strong> below. If you chose GitHub, replace <code>[REPOSITORY ADDRESS]</code> with the address you copied. If asked to sign in, enter your password or code directly in the official GitHub prompt.</p>
+    </div>
 
-  <div id="reset-link">
-    <a onclick="resetProgress()">Reset progress</a>
-  </div>
+    <div class="section prompt-section">
+      <h2 class="section-label">Send this if you’re using GitHub</h2>
+      <div class="prompt-box">
+        <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>My private Daily Notes repository is [REPOSITORY ADDRESS]. Check that it’s the right project and that it’s empty or already shares this project’s Git history. If there’s a mismatch, stop and explain.
+Connect this project and save the GitHub choice in decisions.md in a local commit. Show me which version and files would be sent. Wait for my approval before pushing to Github. After I approve and it succeeds, tell me what to look for on GitHub.</pre>
+        <p class="copy-status" role="status"></p>
+      </div>
+    </div>
 
-  <div id="repository-link">
-    <a href="https://github.com/TG0/short-AI-self-learning-course" target="_blank" rel="noopener noreferrer">Course repository on GitHub</a>
-  </div>
+    <details class="section deeper-box">
+      <summary>Keep my work on this computer</summary>
+      <p>Use this message if you skipped GitHub or if signing in or sending files is blocked.</p>
+      <div class="section prompt-section">
+        <div class="prompt-box">
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+          <pre>For the rest of this course, save my project versions only on this computer. Record this choice in decisions.md and save the change as a Git version on this computer. Tell me when it’s saved.</pre>
+          <p class="copy-status" role="status"></p>
+        </div>
+      </div>
+    </details>
 
-</div><!-- /main -->
+    <div class="section">
+      <h2 class="section-label">Done when…</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" id="github-verified"><label for="github-verified">I saw the version on GitHub, or the AI confirmed that it saved my choice to keep my work on my computer</label></li>
+      </ul>
+    </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
+
+  <!-- Repository instructions -->
+  <section class="slide" id="slide-7">
+    <div class="slide-header">
+      <span class="slide-emoji" aria-hidden="true">📝</span>
+      <h1 class="slide-title" tabindex="-1">Save Instructions for Your AI</h1>
+    </div>
+
+    <div class="section explanation">
+      <p>A saved instruction file tells the AI how to work on this project. Copilot in VS Code can use <code>.github/copilot-instructions.md</code>. Other agents may use a different file. The next slide checks that a new chat can find it.</p>
+    </div>
+
+    <div class="section prompt-section">
+      <h2 class="section-label">Send this to your AI</h2>
+      <div class="prompt-box">
+        <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Save a short project guide. Use .github/copilot-instructions.md for Copilot in VS Code. For another tool, use its project instructions file or PROJECT_GUIDE.md if needed. Tell me where it is.
+Tell future chats to read progress.md and decisions.md before editing, do one step and explain it simply. Add and run relevant pytest checks for new behaviour using temporary data. Ask me to try the result in my browser. Mark work done only after I confirm. Save Git versions locally when I ask. Ask before pushing and use GitHub only if we chose it.</pre>
+        <p class="copy-status" role="status"></p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-label">Done when…</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c6-1"><label for="c6-1">I can find the instruction file the AI created</label></li>
+      </ul>
+    </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
+
+  <!-- One deliberate handoff -->
+  <section class="slide" id="slide-6">
+    <div class="slide-header">
+      <span class="slide-emoji" aria-hidden="true">🔄</span>
+      <h1 class="slide-title" tabindex="-1">Pick Up in a Fresh Chat</h1>
+    </div>
+
+    <div class="section explanation">
+      <p>Open a new chat in the <strong>same project folder</strong>. In VS Code, choose <strong>New Chat (+)</strong> and use the same Copilot and Agent options. Your files stay in place. The new chat can read them to find out where you left off.</p>
+      <p>Replace <code>[INSTRUCTION FILE]</code> with the file name or path the AI just gave you.</p>
+    </div>
+
+    <div class="section prompt-section">
+      <h2 class="section-label">Send this in the new chat</h2>
+      <div class="prompt-box">
+        <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Read [INSTRUCTION FILE], progress.md and decisions.md in the Daily Notes folder. Tell me which files you found, what works so far and what the next step is. If anything is missing, tell me what you need. Wait for my next message before editing anything.</pre>
+        <p class="copy-status" role="status"></p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-label">Done when…</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" id="session-2"><label for="session-2">The new chat found my project files and described where I left off</label></li>
+      </ul>
+    </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
+
+  <!-- Prepare local storage -->
+  <section class="slide" id="slide-10">
+    <div class="slide-header">
+      <span class="slide-emoji" aria-hidden="true">🗄️</span>
+      <h1 class="slide-title" tabindex="-1">Give Notes a Place to Stay</h1>
+    </div>
+
+    <div class="section explanation">
+      <p>SQLite keeps the notes in a file on your computer. When you eventually click <strong>Save</strong>, the page will send the note to Flask, which writes it to that file.</p>
+    </div>
+
+    <div class="section prompt-section">
+      <h2 class="section-label">Send this to your AI</h2>
+      <div class="prompt-box">
+        <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Set up the local SQLite file that will hold the notes. Tell me where it lives and keep it out of Git. Keep the current page working. Run a check with a separate test database to show that a saved example can be read back.</pre>
+        <p class="copy-status" role="status"></p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-label">Done when…</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c10-1"><label for="c10-1">The AI told me where the notes will be kept and what its check found</label></li>
+        <li><input type="checkbox" id="c10-3"><label for="c10-3">I reloaded the page, saw my heading and reported the result</label></li>
+      </ul>
+    </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
+
+  <!-- First feature -->
+  <section class="slide" id="slide-11">
+    <div class="slide-header">
+      <span class="slide-emoji" aria-hidden="true">✍️</span>
+      <h1 class="slide-title" tabindex="-1">Write and Save a Note</h1>
+    </div>
+
+    <div class="section prompt-section">
+      <h2 class="section-label">Send this to your AI</h2>
+      <div class="prompt-box">
+        <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Add a place to type a note and a button to save it. Show a short message after the note has been saved. If I try to save a blank note, show a helpful message. Keep the heading I chose. Add and run checks for saving a note and trying to save a blank one.</pre>
+        <p class="copy-status" role="status"></p>
+      </div>
+    </div>
+
+    <div class="section explanation">
+      <p>Type <strong>First test note</strong> and save it. Look for the success message. Then empty the text box and try saving again. Look for the message that asks you to enter a note.</p>
+      <p>Tell the AI what happened. Use <strong>Report a result or get help</strong> below for a ready-made reply.</p>
+    </div>
+
+    <div class="section">
+      <h2 class="section-label">Done when…</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c11-2"><label for="c11-2">I saved a note and saw the success message</label></li>
+        <li><input type="checkbox" id="blank-note-checked"><label for="blank-note-checked">I saw the message when I tried to save an empty note</label></li>
+      </ul>
+    </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
+
+  <!-- Display notes -->
+  <section class="slide" id="slide-12">
+    <div class="slide-header">
+      <span class="slide-emoji" aria-hidden="true">📋</span>
+      <h1 class="slide-title" tabindex="-1">See Your Saved Notes</h1>
+    </div>
+
+    <div class="section prompt-section">
+      <h2 class="section-label">Send this to your AI</h2>
+      <div class="prompt-box">
+        <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Show my saved notes on the page. Show each note’s text and the date it was saved. When I save a new note, show it in the list right away. Add and run checks for listing notes and keeping the earlier ones.</pre>
+        <p class="copy-status" role="status"></p>
+      </div>
+    </div>
+
+    <div class="section explanation">
+      <p>Look for <strong>First test note</strong> and its date. Save <strong>Second test note</strong> and check that it appears with a date while the first is still there. If you didn’t save the first one earlier, create both now. Report what you saw.</p>
+    </div>
+
+    <div class="section">
+      <h2 class="section-label">Done when…</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c12-2"><label for="c12-2">The first note appears with its date</label></li>
+        <li><input type="checkbox" id="c12-3"><label for="c12-3">The new note appears with its date right after saving</label></li>
+      </ul>
+    </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
+
+  <!-- Check persistence -->
+  <section class="slide" id="slide-restart">
+    <div class="slide-header">
+      <span class="slide-emoji" aria-hidden="true">🔁</span>
+      <h1 class="slide-title" tabindex="-1">Check That Notes Stay Saved</h1>
+    </div>
+
+    <div class="section explanation">
+      <p>Restart the running app itself. Once it’s running again, open or reload its browser tab and look for both notes. A reload only asks the running app for the page again.</p>
+    </div>
+
+    <div class="section prompt-section">
+      <h2 class="section-label">Send this to your AI</h2>
+      <div class="prompt-box">
+        <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Help me stop and start Daily Notes again without changing my notes or code. If I need to do it myself, tell me which terminal to use, what to do to stop it, what to paste to start it and which browser address to open.</pre>
+        <p class="copy-status" role="status"></p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-label">Done when…</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c12-6"><label for="c12-6">Both notes and their dates are still there after I restarted the app</label></li>
+      </ul>
+    </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
+
+  <!-- Design -->
+  <section class="slide" id="slide-13">
+    <div class="slide-header">
+      <span class="slide-emoji" aria-hidden="true">🎨</span>
+      <h1 class="slide-title" tabindex="-1">Make the App Easy to Read</h1>
+    </div>
+
+    <div class="section prompt-section">
+      <h2 class="section-label">Send this to your AI</h2>
+      <div class="prompt-box">
+        <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Give Daily Notes a light background, readable text and clear buttons. Make the page comfortable to use on a narrow screen. Keep the heading and note features working.</pre>
+        <p class="copy-status" role="status"></p>
+      </div>
+    </div>
+
+    <div class="section explanation">
+      <p>Make your browser window narrow. The text and buttons should still fit, and you should be able to write and save a note. Tell the AI what you tried and what you’d like adjusted.</p>
+    </div>
+
+    <div class="section">
+      <h2 class="section-label">Done when…</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c13-2"><label for="c13-2">I can read the notes and use the form in a narrow window</label></li>
+      </ul>
+    </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
+
+  <!-- Learner writes the request -->
+  <section class="slide" id="slide-15">
+    <div class="slide-header">
+      <span class="slide-emoji" aria-hidden="true">🗑️</span>
+      <h1 class="slide-title" tabindex="-1">Delete a Note</h1>
+    </div>
+
+    <div class="section explanation">
+      <p>Write your own request. Say which note the user should be able to delete, where the button should go and what should happen to the other notes. Ask the AI to add and run a check.</p>
+      <p>Try deleting one test note. Look for it to disappear while another note stays visible.</p>
+    </div>
+
+    <details class="section deeper-box">
+      <summary>See an example request</summary>
+      <div class="section prompt-section">
+        <div class="prompt-box">
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+          <pre>Add a Delete button next to each saved note. When I use one, remove only that note and update the list right away. Make sure it stays deleted after a restart. Add and run a check for this behaviour.</pre>
+          <p class="copy-status" role="status"></p>
+        </div>
+      </div>
+    </details>
+
+    <div class="section">
+      <h2 class="section-label">Done when…</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" id="delete-1"><label for="delete-1">I asked for the feature and deleted one test note in my app</label></li>
+        <li><input type="checkbox" id="delete-2"><label for="delete-2">The note I chose disappeared and another note stayed visible</label></li>
+      </ul>
+    </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
+
+  <!-- Automated tests -->
+  <section class="slide" id="slide-14">
+    <div class="slide-header">
+      <span class="slide-emoji" aria-hidden="true">🧪</span>
+      <h1 class="slide-title" tabindex="-1">Run the Automatic Checks</h1>
+    </div>
+
+    <div class="section explanation">
+      <p>The AI uses <strong>pytest</strong> to run repeatable checks on parts of the app. Those checks cover the cases written into them. You’ll also try the full flow in the browser yourself. If any check fails, ask the AI to fix it and run the checks again.</p>
+    </div>
+
+    <div class="section prompt-section">
+      <h2 class="section-label">Send this to your AI</h2>
+      <div class="prompt-box">
+        <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Run the project’s pytest checks now. Make sure there are checks for saving, listing and deleting notes. Use separate test data. Tell me how many checks passed or failed and what they cover in plain language. If any fail, explain what needs fixing and wait for me.</pre>
+        <p class="copy-status" role="status"></p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-label">Done when…</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c14-2"><label for="c14-2">The AI ran the checks and told me they passed</label></li>
+        <li><input type="checkbox" id="c14-3"><label for="c14-3">I can name one thing the checks looked for</label></li>
+      </ul>
+    </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
+
+  <!-- Final acceptance check -->
+  <section class="slide" id="slide-final-check">
+    <div class="slide-header">
+      <span class="slide-emoji" aria-hidden="true">✅</span>
+      <h1 class="slide-title" tabindex="-1">Try the Finished App</h1>
+    </div>
+
+    <div class="section explanation">
+      <ol>
+        <li>Save two new example notes named <strong>Keep this</strong> and <strong>Delete this</strong>. Check that both show today’s date.</li>
+        <li>Delete <strong>Delete this</strong>. Check that <strong>Keep this</strong> is still there.</li>
+        <li>Stop and restart the app. Check that <strong>Keep this</strong> is still there and <strong>Delete this</strong> stays gone.</li>
+      </ol>
+      <p>If you need help restarting, use the message below. Report what you saw and ask for a fix if a check fails.</p>
+    </div>
+
+    <details class="section deeper-box">
+      <summary>Ask for help restarting</summary>
+      <div class="section prompt-section">
+        <div class="prompt-box">
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+          <pre>Help me stop and restart Daily Notes without changing its files or data. If I need to do it myself, tell me where to do it, what to paste and which address to open.</pre>
+          <p class="copy-status" role="status"></p>
+        </div>
+      </div>
+    </details>
+
+    <div class="section">
+      <h2 class="section-label">Done when…</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" id="final-checked"><label for="final-checked">I verified saving, showing the date, deleting and restarting in my browser</label></li>
+      </ul>
+    </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
+
+  <!-- Project handoff -->
+  <section class="slide" id="slide-16">
+    <div class="slide-header">
+      <span class="slide-emoji" aria-hidden="true">📦</span>
+      <h1 class="slide-title" tabindex="-1">Save a Guide and the Final Version</h1>
+    </div>
+
+    <div class="section explanation">
+      <p>The <code>README.md</code> is the guide you can open when you return to your project. Ask the AI to prepare it, then check that it explains how to start and stop Daily Notes.</p>
+    </div>
+
+    <div class="section prompt-section">
+      <h2 class="section-label">Send this to your AI</h2>
+      <div class="prompt-box">
+        <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>I tried the finished app in my browser. I verified saving, listing with dates, deleting and keeping the right note after a restart.
+Write a short README.md with what the app does, its tools, and exact setup, start and stop instructions for my project. Update progress.md using only the work I’ve confirmed. Show me anything still open and wait for me to review the guide before saving a final Git version.</pre>
+        <p class="copy-status" role="status"></p>
+      </div>
+    </div>
+
+    <div class="section explanation">
+      <p>After checking the guide, use <strong>Say what worked</strong> below to request the final local version. If you use GitHub, approve the push separately and check that the README appears there.</p>
+    </div>
+
+    <div class="section">
+      <h2 class="section-label">Done when…</h2>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c16-1"><label for="c16-1">I checked that the README explains how to run my app</label></li>
+        <li><input type="checkbox" id="c16-2"><label for="c16-2">The AI updated progress.md and I approved the final version</label></li>
+        <li><input type="checkbox" id="c16-3"><label for="c16-3">I confirmed the final local version. If I chose GitHub, I saw the README there too.</label></li>
+      </ul>
+    </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
+
+  <!-- End of the main course -->
+  <section class="slide" id="slide-17" data-finish>
+    <div class="slide-header">
+      <span class="slide-emoji" aria-hidden="true">🏆</span>
+      <h1 class="slide-title" tabindex="-1">You Built Daily Notes</h1>
+    </div>
+
+    <div class="section explanation">
+      <p>Think of one change you requested. What did you ask the AI to do, and what did you look for in the browser to know it worked?</p>
+      <p>When you’re ready, finish the course or try the planning exercise for another app.</p>
+      <button class="course-link" type="button" onclick="goNext()">Open the optional planning exercise</button>
+    </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
+
+  <!-- Optional follow-up -->
+  <section class="slide" id="slide-18" data-finish data-optional>
+    <div class="slide-header">
+      <span class="slide-emoji" aria-hidden="true">🔭</span>
+      <h1 class="slide-title" tabindex="-1">Plan Another App (Optional)</h1>
+    </div>
+
+    <div class="section explanation">
+      <p>Sketch the goal and the most important features. Start with one small piece you can try. Use what you learn to revise the rest of the plan.</p>
+      <p>Replace the two parts in brackets with your own idea and features.</p>
+    </div>
+
+    <div class="section prompt-section">
+      <h2 class="section-label">Planning message</h2>
+      <div class="prompt-box">
+        <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>I want to build [APP IDEA]. The user should be able to [TWO OR THREE THINGS].
+Outline a few small steps. For each step, say what I’ll be able to try and what success looks like. Tell me which step you’d start with and ask me about any important choice. Wait for me to review the plan before building.</pre>
+        <p class="copy-status" role="status"></p>
+      </div>
+    </div>
+    <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
+  </section>
+
+  <details id="course-help" class="section deeper-box">
+    <summary>Report a result or get help</summary>
+    <details>
+      <summary>Say what worked</summary>
+      <p>Replace the bracketed text with what you actually saw.</p>
+      <div class="section prompt-section">
+        <div class="prompt-box">
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+          <pre>I tried this step and saw [WHAT HAPPENED]. It worked. Update progress.md if we have one. If this is a completed project change and Git is set up, save a local version. If we chose to use GitHub, ask me before sending that version. Wait for my next task.</pre>
+          <p class="copy-status" role="status"></p>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary>Ask for a fix or an explanation</summary>
+      <p>Say what you expected and what you saw. You can include the error message with any private details removed.</p>
+      <div class="section prompt-section">
+        <div class="prompt-box">
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+          <pre>I was trying to [WHAT I WAS DOING]. I expected [EXPECTED RESULT], but I saw [ACTUAL RESULT OR ERROR]. Explain what happened and help me with this step. Tell me how to try it again.</pre>
+          <p class="copy-status" role="status"></p>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary>Resume after a break</summary>
+      <div class="section prompt-section">
+        <div class="prompt-box">
+          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+          <pre>I’m back in the Daily Notes folder. My course slide is [SLIDE TITLE]. Look at what already exists and read any project notes or instructions you find. Tell me how to pick up from what I’ve done, then wait for my next message.</pre>
+          <p class="copy-status" role="status"></p>
+        </div>
+      </div>
+    </details>
+  </details>
+
+  <nav id="nav" aria-label="Course navigation">
+    <button type="button" class="nav-btn" id="btn-back" onclick="goBack()">← Back</button>
+    <span id="checklist-hint" aria-live="polite"></span>
+    <button type="button" class="nav-btn" id="btn-next" onclick="goForward()">Next →</button>
+  </nav>
+  <p id="course-complete" class="closing-box" role="status" tabindex="-1" hidden>Course complete. You’ve checked that Daily Notes works in your browser.</p>
+
+  <footer class="course-footer">
+    <button id="reset-link" type="button" onclick="resetProgress()">Reset progress</button>
+    <a href="https://github.com/TG0/short-AI-training-self-learning-course" target="_blank" rel="noopener noreferrer">Course repository on GitHub</a>
+  </footer>
+</main>
 
 <script>
-  const TOTAL_SLIDES = 19;
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const requiredSlideCount = slides.filter(slide => !slide.hasAttribute('data-optional')).length;
+  const nextButton = document.getElementById('btn-next');
+  const backButton = document.getElementById('btn-back');
+  const checklistHint = document.getElementById('checklist-hint');
+  const completion = document.getElementById('course-complete');
+  const storageKey = 'kisalli-course-progress';
 
-  // ── State ──
-  let currentSlide = parseInt(localStorage.getItem('kisalli-slide') || '0');
-  let checked = JSON.parse(localStorage.getItem('kisalli-checked') || '{}');
-
-  // ── Init ──
-  function init() {
-    renderSlide(currentSlide);
-  }
-
-  // ── Render ──
-  function renderSlide(n) {
-    document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
-    const slide = document.getElementById('slide-' + n);
-    if (slide) slide.classList.add('active');
-
-    // Progress bar
-    const pct = Math.round((n / (TOTAL_SLIDES - 1)) * 100);
-    document.getElementById('progress-bar').style.width = pct + '%';
-    document.getElementById('slide-counter').textContent = 'Step ' + (n + 1) + ' / ' + TOTAL_SLIDES;
-
-    // Restore checkbox states
-    const list = document.getElementById('checklist-' + n);
-    if (list) {
-      const boxes = list.querySelectorAll('input[type="checkbox"]');
-      boxes.forEach(box => {
-        const saved = checked[box.id] || false;
-        box.checked = saved;
-        box.parentElement.classList.toggle('checked', saved);
-        box.addEventListener('change', () => onCheck(box, n));
-      });
-    }
-
-    updateNav(n);
-    window.scrollTo(0, 0);
-  }
-
-  // ── Checkbox ──
-  function onCheck(box, slideIdx) {
-    checked[box.id] = box.checked;
+  const progress = loadProgress();
+  for (const box of document.querySelectorAll('.checklist input')) {
+    box.checked = progress.checked[box.id] === true;
     box.parentElement.classList.toggle('checked', box.checked);
-    localStorage.setItem('kisalli-checked', JSON.stringify(checked));
-    updateNav(slideIdx);
-  }
-
-  // ── Nav state ──
-  function allChecked(n) {
-    const list = document.getElementById('checklist-' + n);
-    if (!list) return true;
-    const boxes = list.querySelectorAll('input[type="checkbox"]');
-    if (boxes.length === 0) return true;
-    return Array.from(boxes).every(b => b.checked);
-  }
-
-  function updateNav(n) {
-    const done = allChecked(n);
-    document.getElementById('btn-back').disabled = (n === 0);
-    document.getElementById('btn-next').disabled = !done;
-    document.getElementById('btn-next').textContent = (n === TOTAL_SLIDES - 1) ? '🏁 Done!' : 'Next →';
-
-    const hint = document.getElementById('checklist-hint');
-    if (!done) {
-      const list = document.getElementById('checklist-' + n);
-      const remaining = list ? Array.from(list.querySelectorAll('input')).filter(b => !b.checked).length : 0;
-      hint.textContent = remaining + ' item' + (remaining === 1 ? '' : 's') + ' left in checklist';
-    } else {
-      hint.textContent = '';
-    }
-  }
-
-  // ── Navigation ──
-  function goNext() {
-    if (!allChecked(currentSlide)) return;
-    if (currentSlide < TOTAL_SLIDES - 1) {
-      currentSlide++;
-      localStorage.setItem('kisalli-slide', currentSlide);
-      renderSlide(currentSlide);
-    }
-  }
-
-  function goBack() {
-    if (currentSlide > 0) {
-      currentSlide--;
-      localStorage.setItem('kisalli-slide', currentSlide);
-      renderSlide(currentSlide);
-    }
-  }
-
-  // ── Copy prompt ──
-  function copyPrompt(btn) {
-    const pre = btn.parentElement.querySelector('pre');
-    navigator.clipboard.writeText(pre.textContent.trim()).then(() => {
-      btn.textContent = 'Copied!';
-      btn.classList.add('copied');
-      setTimeout(() => {
-        btn.textContent = 'Copy';
-        btn.classList.remove('copied');
-      }, 2000);
+    box.addEventListener('change', () => {
+      progress.checked[box.id] = box.checked;
+      if (!box.checked) progress.complete = false;
+      box.parentElement.classList.toggle('checked', box.checked);
+      saveProgress();
+      updateNav();
     });
   }
 
-  // ── Reset ──
-  function resetProgress() {
-    if (confirm('Reset all progress? You will start from slide 1.')) {
-      localStorage.removeItem('kisalli-slide');
-      localStorage.removeItem('kisalli-checked');
-      currentSlide = 0;
-      checked = {};
-      renderSlide(0);
+  const savedIndex = slides.findIndex(slide => slide.id === progress.slideId);
+  const unfinishedBeforeSaved = progress.migrating
+    ? slides.findIndex((slide, index) => index < savedIndex && uncheckedCount(slide) > 0)
+    : -1;
+  let currentIndex = Math.max(0, unfinishedBeforeSaved === -1 ? savedIndex : unfinishedBeforeSaved);
+  renderSlide();
+
+  function loadProgress() {
+    const blank = { slideId: 'slide-0', checked: {}, complete: false };
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      if (saved && saved.checked && typeof saved.checked === 'object') {
+        return { ...blank, ...saved };
+      }
+
+      const previousChecks = localStorage.getItem('kisalli-checked');
+      if (previousChecks !== null) {
+        const previousSlide = localStorage.getItem('kisalli-slide') || '0';
+        return { ...blank, slideId: 'slide-' + previousSlide, checked: JSON.parse(previousChecks) || {}, migrating: true };
+      }
+    } catch {
+      // The course still works if the browser restricts storage for local files.
+    }
+    return blank;
+  }
+
+  function saveProgress() {
+    try {
+      const { slideId, checked, complete } = progress;
+      localStorage.setItem(storageKey, JSON.stringify({ slideId, checked, complete }));
+    } catch {
+      // Keep the current progress available until the page is closed.
     }
   }
 
-  init();
+  function uncheckedCount(slide) {
+    return slide.querySelectorAll('.checklist input:not(:checked)').length;
+  }
+
+  function renderSlide(focusHeading = false) {
+    for (const [index, slide] of slides.entries()) {
+      slide.classList.toggle('active', index === currentIndex);
+    }
+
+    const slide = slides[currentIndex];
+    progress.slideId = slide.id;
+    const percent = Math.min(100, Math.round(currentIndex / (requiredSlideCount - 1) * 100));
+    document.getElementById('progress-bar').style.width = percent + '%';
+    const isOptional = slide.hasAttribute('data-optional');
+    document.getElementById('slide-counter').textContent = isOptional
+      ? 'Optional exercise'
+      : 'Step ' + (currentIndex + 1) + ' / ' + requiredSlideCount;
+    updateNav();
+    window.scrollTo(0, 0);
+    if (focusHeading) slide.querySelector('h1').focus();
+  }
+
+  function updateNav() {
+    const slide = slides[currentIndex];
+    const finishing = slide.hasAttribute('data-finish');
+    const remaining = uncheckedCount(slide);
+    backButton.disabled = currentIndex === 0;
+    nextButton.disabled = remaining > 0 || (finishing && progress.complete);
+    nextButton.textContent = 'Next →';
+    if (finishing) nextButton.textContent = progress.complete ? 'Finished' : 'Finish course';
+    checklistHint.textContent = remaining === 0 ? '' :
+      remaining + (remaining === 1 ? ' item' : ' items') + ' left in checklist';
+    completion.hidden = !finishing || !progress.complete;
+  }
+
+  function goNext() {
+    if (uncheckedCount(slides[currentIndex]) > 0 || currentIndex === slides.length - 1) return;
+    currentIndex++;
+    renderSlide(true);
+    saveProgress();
+  }
+
+  function goForward() {
+    if (nextButton.disabled) return;
+    if (slides[currentIndex].hasAttribute('data-finish')) {
+      progress.complete = true;
+      saveProgress();
+      updateNav();
+      completion.focus();
+      return;
+    }
+    goNext();
+  }
+
+  function goBack() {
+    if (currentIndex === 0) return;
+    currentIndex--;
+    renderSlide(true);
+    saveProgress();
+  }
+
+  async function copyPrompt(button) {
+    const box = button.closest('.prompt-box');
+    const prompt = box.querySelector('pre');
+    const status = box.querySelector('.copy-status');
+    try {
+      await navigator.clipboard.writeText(prompt.textContent.trim());
+      status.textContent = 'Copied. Paste it into your AI chat.';
+    } catch {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(prompt);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'Text selected. Press Ctrl+C (Windows/Linux) or Command+C (Mac) to copy.';
+    }
+  }
+
+  function resetProgress() {
+    if (!confirm('Reset your course checklist and go back to the first slide?')) return;
+    progress.checked = {};
+    progress.complete = false;
+    for (const box of document.querySelectorAll('.checklist input')) {
+      box.checked = false;
+      box.parentElement.classList.remove('checked');
+    }
+    currentIndex = 0;
+    renderSlide(true);
+    saveProgress();
+  }
 </script>
 </body>
 </html>
