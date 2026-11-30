@@ -281,6 +281,22 @@
 <main id="main">
 
   <!-- Welcome -->
+  <section class="slide" id="slide-beta">
+    <div class="slide-header">
+      <span class="slide-emoji" aria-hidden="true">🎓</span>
+      <h1 class="slide-title" tabindex="-1">Build Your First App with AI</h1>
+    </div>
+
+    <div class="section explanation">
+      <p><strong>A short, hands-on self-learning course for beginners.</strong> You’ll build a small notes web app called <strong>Daily Notes</strong> by giving an AI coding assistant simple, step-by-step requests. You don’t need any programming experience: the AI writes the code, and you guide it, try the result and learn how to work with AI along the way.</p>
+      <h2 class="section-label">Beta version</h2>
+      <p>This course is still a <strong>beta version</strong>. It hasn’t yet been tried out by many learners, so some steps may be unclear or may not work exactly as described.</p>
+      <p>If you find a mistake, get stuck or have an idea for improving the course, please tell us by creating an issue in the course repository:</p>
+      <p><a href="https://github.com/TG0/short-AI-self-learning-course/issues" target="_blank" rel="noopener noreferrer">Report an issue on GitHub</a></p>
+    </div>
+    <p class="note-box"><span aria-hidden="true">💡</span> Creating an issue needs a free GitHub account. Describe which slide you were on, what you did and what happened.</p>
+  </section>
+
   <section class="slide" id="slide-0">
     <div class="slide-header">
       <span class="slide-emoji" aria-hidden="true">👋</span>
@@ -1178,7 +1194,7 @@ creating files or saving anything to GitHub.</pre>
   renderSlide();
 
   function loadProgress() {
-    const blank = { slideId: 'slide-0', checked: {}, complete: false };
+    const blank = { slideId: slides[0].id, checked: {}, complete: false };
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey));
       if (saved && saved.checked && typeof saved.checked === 'object') {
