@@ -290,7 +290,7 @@
     <div class="section explanation">
       <p>You’ll build a web app that can save, show and delete notes. The AI writes the code. You ask for one change at a time and try it in your browser. Tick the checks you’ve completed, then select <strong>Next</strong>.</p>
       <p>Create a new folder named <code>daily-notes</code> in a place you can find again. Keep the course page open in your browser and use the new folder for the app. If you’re returning, open your existing Daily Notes folder.</p>
-      <p>If you’re on a work computer, check which AI tools, installations and GitHub accounts your workplace allows. You can finish the course and keep your work on your computer.</p>
+      <p>If you’re on a work computer, check which AI tools, installations and GitHub accounts your workplace allows. You can finish the whole course without saving anything to GitHub. All your work can stay on your own computer.</p>
     </div>
 
     <div class="section">
@@ -319,6 +319,7 @@
       </ol>
       <p>If your menus look different, see the <a href="https://code.visualstudio.com/docs/agents/quickstart?agent-surface=chat-view" target="_blank" rel="noopener noreferrer">VS Code quickstart with screenshots</a>.</p>
     </div>
+    <p class="note-box"><span aria-hidden="true">💡</span> <strong>No Copilot subscription?</strong> You can try GitHub Copilot with the free <strong>Copilot Free</strong> plan using your personal GitHub account. It has a monthly limit on chat and agent requests, so it may not last for the whole course. If you reach the limit, continue later, use a paid plan or use another AI tool. See <a href="https://github.com/features/copilot/plans" target="_blank" rel="noopener noreferrer">Copilot plans</a> for the current limits.</p>
     <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
   </section>
 
@@ -337,6 +338,7 @@
         <li>Keep approvals on for actions you want to review. Use the same course prompts and the setup check on the next slide.</li>
       </ol>
     </div>
+    <p class="note-box"><span aria-hidden="true">💡</span> <strong>Try before you pay.</strong> Most AI coding tools offer a free plan or a free trial, usually with usage limits or for a limited time. Check your tool's current plans before you start. If you reach a limit, continue later, switch to another tool or take an affordable monthly subscription.</p>
     <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
   </section>
 
@@ -348,8 +350,8 @@
     </div>
 
     <div class="section explanation">
-      <p>Select <strong>Copy</strong>, paste the message into your AI chat and send it. Check the folder name in the reply. If a tool is missing, follow the AI’s instructions and try again.</p>
-      <p>If the AI can only suggest commands, switch to local coding mode. If an approval request is unclear, ask what it does. For Finnish replies, add “Please reply in Finnish.”</p>
+      <p>Select <strong>Copy</strong>, paste the message into your AI chat and send it. The AI checks that everything is ready. If something needs to be installed, the AI will ask you first and guide you through it.</p>
+      <p>If an approval request is unclear, ask the AI what it does. For Finnish replies, add “Please reply in Finnish.”</p>
     </div>
 
     <div class="section prompt-section">
@@ -358,7 +360,7 @@
         <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
         <pre>I’m building Daily Notes one step at a time. Explain things in simple language.
 Confirm you’re in my daily-notes folder. If you’re elsewhere, show me how to open it and wait.
-Check that you can write a temporary file there, then remove it. Run checks for Python 3 and Git. Tell me what worked and what’s missing. Ask before installing anything and wait for my next task.</pre>
+Check that you can write a temporary file there, then remove it. Run checks for Python 3 and Git. Tell me what worked and what’s missing. If something is missing, ask before installing it and guide me step by step. Then wait for my next task.</pre>
         <p class="copy-status" role="status"></p>
       </div>
     </div>
@@ -383,6 +385,7 @@ Check that you can write a temporary file there, then remove it. Run checks for 
     <div class="section explanation">
       <p>Python runs the app. Flask is the tool we’ll use to open it in your browser. The AI sets up a separate place for the tools this project uses.</p>
     </div>
+    <p class="note-box"><span aria-hidden="true">💡</span> <strong>What is Python?</strong> Python is a popular programming language. You write instructions as plain text, and Python runs them on your computer. Its code is fairly easy to read, so it’s often the first language people learn. <strong>Flask</strong> is a ready-made add-on package for Python that makes it easy to build small web apps you open in a browser. You don’t need to write Python yourself in this course. The AI writes the code, and you can ask it to explain any part.</p>
 
     <div class="section prompt-section">
       <h2 class="section-label">Send this to your AI</h2>
@@ -413,7 +416,7 @@ Add rules to keep the Python environment, temporary files, secrets and the app�
 
     <div class="section explanation">
       <p>Open the address the AI gives you in a new browser tab. An address starting with <code>http://localhost</code> or <code>http://127.0.0.1</code> points to your own computer. If you need to paste a command, the <strong>terminal</strong> is the window where you run it. In VS Code, open <strong>Terminal → New Terminal</strong>.</p>
-      <p>Leave the app running while you try it. Keep the course tab open too.</p>
+      <p>Leave the app running while you try it. Keep the course tab open too in your browser.</p>
     </div>
 
     <div class="section prompt-section">
@@ -476,7 +479,7 @@ Start it so it is only accessible from my computer, use another port if needed a
     </div>
 
     <div class="section explanation">
-      <p>Save two text files in the project. <code>progress.md</code> says what works and what comes next. <code>decisions.md</code> records choices and why you made them.</p>
+      <p>Save two text files in the project. <code>progress.md</code> says what has been done so far and what comes next. <code>decisions.md</code> records choices and why you made them.</p>
       <p>The message uses English for app text, code comments and project notes. Change <strong>English</strong> to <strong>Finnish</strong> if you prefer.</p>
     </div>
 
@@ -485,8 +488,8 @@ Start it so it is only accessible from my computer, use another port if needed a
       <div class="prompt-box">
         <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
         <pre>Create or update progress.md and decisions.md. I’ve opened the app and checked my heading change.
-In progress.md, keep a checklist for setup, local storage, writing, listing and deleting notes, the design, testing and the final README. Record what I’ve confirmed and what comes next.
-In decisions.md, record the tools and why they’re used: Python 3 with Flask, SQLite, HTML and CSS with plain JavaScript and fetch(), pytest, and Git with GitHub if available. Use English for app text, comments and project notes. Ask only about choices I need to make.</pre>
+In progress.md, keep a short checklist of what’s done and what comes next. Update it as we go.
+In decisions.md, record the tools we use: Python 3 with Flask, SQLite, HTML, CSS and plain JavaScript, pytest and Git. Use English for app text, comments and project notes.</pre>
         <p class="copy-status" role="status"></p>
       </div>
     </div>
@@ -511,7 +514,7 @@ In decisions.md, record the tools and why they’re used: Python 3 with Flask, S
     <div class="section explanation">
       <ul>
         <li><strong>Save a file</strong> keeps the latest edit on your computer. The AI does this while it works.</li>
-        <li>A <strong>commit</strong> records a version of your project in Git on your computer.</li>
+        <li>A <strong>commit</strong> records a snapshot of your whole project as it is right now and stores it in Git on your computer as its own version. You can look back at it or return to it later.</li>
         <li>A <strong>push</strong> sends commits to GitHub, an online place for project files. You’ll choose whether to do that separately.</li>
       </ul>
     </div>
@@ -545,12 +548,12 @@ Check the files you will save. Leave out the Python environment, temporary files
     </div>
 
     <div class="section explanation">
-      <p>GitHub is optional. You can keep saving versions on your computer, just like in the previous step. If you choose that, skip the steps below, tick the box and select <strong>Next</strong>.</p>
+      <p>Using GitHub(.com) is optional. You can keep saving versions on your computer, just like in the previous step. If you choose that, skip the steps below, tick the box and select <strong>Next</strong>.</p>
       <p>A <strong>repository</strong> on GitHub is a place to keep your project files and saved versions online. Choose <strong>Private</strong> to limit who can see them.</p>
       <ol>
         <li>Sign in to <a href="https://github.com/new" target="_blank" rel="noopener noreferrer">GitHub’s new repository page</a>.</li>
         <li>Name the repository <code>daily-notes</code> and set visibility to <strong>Private</strong>.</li>
-        <li>Leave the README, <code>.gitignore</code> and license options off. You already have a local version to send.</li>
+        <li>Leave the README, <code>.gitignore</code> and license options off. Your AI has already created the project files and saved them as a local version.</li>
         <li>Select <strong>Create repository</strong> and copy the address from your browser. If you already have a private repository for this project, use its address.</li>
       </ol>
     </div>
@@ -572,7 +575,7 @@ Check the files you will save. Leave out the Python environment, temporary files
     </div>
 
     <div class="section explanation">
-      <p>To keep your work on your computer, open <strong>Keep my work on this computer</strong> below. If you chose GitHub, replace <code>[REPOSITORY ADDRESS]</code> with the address you copied. If asked to sign in, enter your password or code directly in the official GitHub prompt.</p>
+      <p>To keep your work on your computer, open <strong>Keep my work on this computer</strong> below. If you chose to save your work also to GitHub, replace <code>[REPOSITORY ADDRESS]</code> with the address you copied in previous step. If asked to sign in, enter your password in the official GitHub prompt.</p>
     </div>
 
     <div class="section prompt-section">
@@ -587,7 +590,7 @@ Connect this project and save the GitHub choice in decisions.md in a local commi
 
     <details class="section deeper-box">
       <summary>Keep my work on this computer</summary>
-      <p>Use this message if you skipped GitHub or if signing in or sending files is blocked.</p>
+      <p>Use this message if you decided not to save your work also to GitHub or if signing in or sending files did not succeed.</p>
       <div class="section prompt-section">
         <div class="prompt-box">
           <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
@@ -614,7 +617,7 @@ Connect this project and save the GitHub choice in decisions.md in a local commi
     </div>
 
     <div class="section explanation">
-      <p>A saved instruction file tells the AI how to work on this project. Copilot in VS Code can use <code>.github/copilot-instructions.md</code>. Other agents may use a different file. The next slide checks that a new chat can find it.</p>
+      <p>A saved instruction file tells the AI how to work on this project. Copilot in VS Code can use <code>.github/copilot-instructions.md</code>. Other agents may use a different file. The AI reads this file automatically in every new chat you start in this project, so you don’t need to repeat the same instructions. The next slide checks that a new chat can find it.</p>
     </div>
 
     <div class="section prompt-section">
@@ -622,7 +625,7 @@ Connect this project and save the GitHub choice in decisions.md in a local commi
       <div class="prompt-box">
         <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
         <pre>Save a short project guide. Use .github/copilot-instructions.md for Copilot in VS Code. For another tool, use its project instructions file or PROJECT_GUIDE.md if needed. Tell me where it is.
-Tell future chats to read progress.md and decisions.md before editing, do one step and explain it simply. Add and run relevant pytest checks for new behaviour using temporary data. Ask me to try the result in my browser. Mark work done only after I confirm. Save Git versions locally when I ask. Ask before pushing and use GitHub only if we chose it.</pre>
+Tell future chats to read progress.md and decisions.md before editing, do one step and explain it simply. Add and run relevant pytest tests for new behaviour using temporary data. Ask me to try the result in my browser. Mark work done only after I confirm. Save Git versions locally when I ask. Ask before pushing and use GitHub only if we chose it.</pre>
         <p class="copy-status" role="status"></p>
       </div>
     </div>
@@ -676,6 +679,7 @@ Tell future chats to read progress.md and decisions.md before editing, do one st
     <div class="section explanation">
       <p>SQLite keeps the notes in a file on your computer. When you eventually click <strong>Save</strong>, the page will send the note to Flask, which writes it to that file.</p>
     </div>
+    <p class="note-box"><span aria-hidden="true">💡</span> <strong>What is SQLite?</strong> SQLite is a small database: an organised way to store information so a program can save it and find it again quickly. Unlike big databases, it needs no separate server or installation. Everything is kept in one ordinary file in your project folder, and Python can use it directly.</p>
 
     <div class="section prompt-section">
       <h2 class="section-label">Send this to your AI</h2>
@@ -707,7 +711,7 @@ Tell future chats to read progress.md and decisions.md before editing, do one st
       <h2 class="section-label">Send this to your AI</h2>
       <div class="prompt-box">
         <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>Add a place to type a note and a button to save it. Show a short message after the note has been saved. If I try to save a blank note, show a helpful message. Keep the heading I chose. Add and run checks for saving a note and trying to save a blank one.</pre>
+        <pre>Add to my app a place to type a note and a button to save it. Show a short message after the note has been saved. If I try to save a blank note, show a helpful message. Add and run automated tests for saving a note and trying to save a blank one.</pre>
         <p class="copy-status" role="status"></p>
       </div>
     </div>
@@ -738,7 +742,7 @@ Tell future chats to read progress.md and decisions.md before editing, do one st
       <h2 class="section-label">Send this to your AI</h2>
       <div class="prompt-box">
         <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>Show my saved notes on the page. Show each note’s text and the date it was saved. When I save a new note, show it in the list right away. Add and run checks for listing notes and keeping the earlier ones.</pre>
+        <pre>Show my saved notes on the page. Show each note’s text and the date it was saved. When I save a new note, show it in the list right away. Add and run automated tests for listing notes and keeping the earlier ones.</pre>
         <p class="copy-status" role="status"></p>
       </div>
     </div>
@@ -765,7 +769,8 @@ Tell future chats to read progress.md and decisions.md before editing, do one st
     </div>
 
     <div class="section explanation">
-      <p>Restart the running app itself. Once it’s running again, open or reload its browser tab and look for both notes. A reload only asks the running app for the page again.</p>
+      <p>Now check that your notes are really stored in the file and not just shown on the page. To do that, the app must be fully stopped and started again, like turning a device off and on. Send the message below and the AI will help you do it.</p>
+      <p>When the app is running again, reload its browser tab and check that both notes are still there. Reloading the tab alone is not enough, because it only asks the app that is still running to show the page again.</p>
     </div>
 
     <div class="section prompt-section">
@@ -797,7 +802,7 @@ Tell future chats to read progress.md and decisions.md before editing, do one st
       <h2 class="section-label">Send this to your AI</h2>
       <div class="prompt-box">
         <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>Give Daily Notes a light background, readable text and clear buttons. Make the page comfortable to use on a narrow screen. Keep the heading and note features working.</pre>
+        <pre>Improve the look of Daily Notes so it’s calm and easy to read: clear spacing, readable text size, good contrast and buttons that are easy to spot. Make the page comfortable to use on a narrow screen. Tell me briefly what you changed.</pre>
         <p class="copy-status" role="status"></p>
       </div>
     </div>
@@ -823,7 +828,13 @@ Tell future chats to read progress.md and decisions.md before editing, do one st
     </div>
 
     <div class="section explanation">
-      <p>Write your own request. Say which note the user should be able to delete, where the button should go and what should happen to the other notes. Ask the AI to add and run a check.</p>
+      <p>This time, write your own message to the AI instead of copying one. Your message should answer three questions:</p>
+      <ul>
+        <li><strong>What</strong> can be deleted? For example, any single saved note.</li>
+        <li><strong>Where</strong> is the Delete button? For example, next to each note.</li>
+        <li><strong>What happens</strong> after deleting? For example, only that note disappears and the others stay.</li>
+      </ul>
+      <p>At the end, ask the AI to add and run an automated test.</p>
       <p>Try deleting one test note. Look for it to disappear while another note stays visible.</p>
     </div>
 
@@ -832,7 +843,7 @@ Tell future chats to read progress.md and decisions.md before editing, do one st
       <div class="section prompt-section">
         <div class="prompt-box">
           <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-          <pre>Add a Delete button next to each saved note. When I use one, remove only that note and update the list right away. Make sure it stays deleted after a restart. Add and run a check for this behaviour.</pre>
+          <pre>Add a Delete button next to each saved note. When I use one, remove only that note and update the list right away. Make sure it stays deleted after a restart. Add and run an automated test for this behaviour.</pre>
           <p class="copy-status" role="status"></p>
         </div>
       </div>
@@ -856,14 +867,14 @@ Tell future chats to read progress.md and decisions.md before editing, do one st
     </div>
 
     <div class="section explanation">
-      <p>The AI uses <strong>pytest</strong> to run repeatable checks on parts of the app. Those checks cover the cases written into them. You’ll also try the full flow in the browser yourself. If any check fails, ask the AI to fix it and run the checks again.</p>
+      <p><strong>pytest</strong> is a Python tool for automated tests. A test is a small program that uses one part of the app, for example saving a note, and checks that the result is what was expected. The tests can be run again at any time, so you quickly see if a later change broke something. They only check the cases written into them, so you’ll also try the whole app in your browser yourself. If a test fails, ask the AI to fix the problem and run the tests again.</p>
     </div>
 
     <div class="section prompt-section">
       <h2 class="section-label">Send this to your AI</h2>
       <div class="prompt-box">
         <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>Run the project’s pytest checks now. Make sure there are checks for saving, listing and deleting notes. Use separate test data. Tell me how many checks passed or failed and what they cover in plain language. If any fail, explain what needs fixing and wait for me.</pre>
+        <pre>Run the project’s pytest tests now. Make sure there are tests for saving, listing and deleting notes. Use separate test data. Tell me how many tests passed or failed and what they cover in plain language. If any fail, explain what needs fixing and wait for me.</pre>
         <p class="copy-status" role="status"></p>
       </div>
     </div>
@@ -887,23 +898,12 @@ Tell future chats to read progress.md and decisions.md before editing, do one st
 
     <div class="section explanation">
       <ol>
-        <li>Save two new example notes named <strong>Keep this</strong> and <strong>Delete this</strong>. Check that both show today’s date.</li>
+        <li>Save two new notes named <strong>Keep this</strong> and <strong>Delete this</strong>. Check that both show today’s date.</li>
         <li>Delete <strong>Delete this</strong>. Check that <strong>Keep this</strong> is still there.</li>
         <li>Stop and restart the app. Check that <strong>Keep this</strong> is still there and <strong>Delete this</strong> stays gone.</li>
       </ol>
-      <p>If you need help restarting, use the message below. Report what you saw and ask for a fix if a check fails.</p>
+      <p>Restart the app the same way as earlier. If something doesn’t work as expected, tell the AI what you saw and ask it to fix it.</p>
     </div>
-
-    <details class="section deeper-box">
-      <summary>Ask for help restarting</summary>
-      <div class="section prompt-section">
-        <div class="prompt-box">
-          <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-          <pre>Help me stop and restart Daily Notes without changing its files or data. If I need to do it myself, tell me where to do it, what to paste and which address to open.</pre>
-          <p class="copy-status" role="status"></p>
-        </div>
-      </div>
-    </details>
 
     <div class="section">
       <h2 class="section-label">Done when…</h2>
@@ -922,7 +922,7 @@ Tell future chats to read progress.md and decisions.md before editing, do one st
     </div>
 
     <div class="section explanation">
-      <p>The <code>README.md</code> is the guide you can open when you return to your project. Ask the AI to prepare it, then check that it explains how to start and stop Daily Notes.</p>
+      <p>The <code>README.md</code> is the guide you can open when you return to your project. Ask the AI to prepare it, then check that it explains how to start and stop Daily Notes. If you chose to save your work on GitHub, the README is also shown right away on your project's GitHub page and tells visitors what the project is about.</p>
     </div>
 
     <div class="section prompt-section">
@@ -958,9 +958,12 @@ Write a short README.md with what the app does, its tools, and exact setup, star
     </div>
 
     <div class="section explanation">
-      <p>Think of one change you requested. What did you ask the AI to do, and what did you look for in the browser to know it worked?</p>
-      <p>When you’re ready, finish the course or see how to ask the AI for a plan for all of Daily Notes in one message.</p>
-      <button class="course-link" type="button" onclick="goNext()">Open Plan Ahead (optional)</button>
+      <p>Well done! You now have a working web app that saves, lists and deletes notes, and you built it by giving the AI small, clear requests.</p>
+      <p>The same way of working fits your next project too: describe one small change, let the AI build and test it, try it yourself and save a version when it works.</p>
+      <div class="note-box">
+        <span aria-hidden="true">🔭</span> <strong>Don’t skip the last slide!</strong> <strong>Plan Ahead</strong> shows the most useful lesson for your own projects: how to get the AI to plan a whole app first and then build it in small, tested steps. It’s optional and takes only a few minutes to read.
+      </div>
+      <button class="course-link" type="button" onclick="goNext()">Read Plan Ahead (recommended)</button>
     </div>
     <p class="closing-box">Any questions before we move on? You can always ask later too.</p>
   </section>
@@ -973,21 +976,30 @@ Write a short README.md with what the app does, its tools, and exact setup, star
     </div>
 
     <div class="section explanation">
-      <p>In this course, we intentionally planned and built the application <strong>one small step at a time</strong>. That made it easier to understand each decision, try it, and continue safely.</p>
+      <p>In this course, you built the app <strong>one small step at a time</strong>, and each step was decided only when you got there. That made every step easy to understand and try.</p>
 
-      <p>For your next application, a better starting point is to <strong>plan the whole application at once, as far ahead as possible</strong>. The AI can turn that overview into small, ordered phases. Each phase should still be small enough to finish and check in one AI session.</p>
-
-      <div class="note-box">
-        <span aria-hidden="true">💡</span> <strong>Plan big. Build small.</strong> One detailed message can create the complete plan. Then build and test one phase at a time instead of asking the AI to do the entire application in one attempt.
-      </div>
-
-      <p>A good plan includes the application's purpose, everything it should do, the tools to use, the project files, important decisions, and how each phase will be tested. It also tells the AI how to continue in a fresh chat without forgetting what has already been done.</p>
+      <p>For your next app, it’s better to <strong>plan the whole app first</strong>. When the AI knows everything the app should do from the start, its early choices also suit the later features, and less work needs to be redone. The AI then splits the plan into small phases that you build and try one at a time, just like in this course.</p>
 
       <div class="note-box">
-        <span aria-hidden="true">💡</span> <strong>About the template prompt below.</strong> It also asks for browser tests with Playwright, which weren't needed earlier in this course. They check the app by using it like a real person, in addition to the module tests you already know. You don't need to know them. They are there so the AI builds even stronger automatic checks for your next project.
+        <span aria-hidden="true">💡</span> <strong>Plan big. Build small.</strong> Ask for the complete plan in one message. Then build and try one small phase at a time. Don’t ask the AI to build the whole app at once.
       </div>
 
-      <p>To see the plan, copy the message into a fresh AI chat and choose English or Finnish in the message. If you want to keep your work on your computer, replace the GitHub steps with saving versions on your computer.</p>
+      <p>The message below is a ready-made planning request for Daily Notes. In short, it asks the AI to:</p>
+      <ul>
+        <li>describe what the app must do and which tools to use</li>
+        <li>create project notes (<code>progress.md</code> and <code>decisions.md</code>) and a project guide, so a new chat can continue where you left off</li>
+        <li>split the work into small, numbered phases, each with its own tests and a short check you do yourself</li>
+        <li>write a <strong>user guide</strong> that explains how to use the app. This course skipped it, but real apps need one so other people can use them too</li>
+        <li>stop after each phase and wait for your approval</li>
+        <li>only show the plan. Nothing is built or saved yet</li>
+      </ul>
+
+      <div class="note-box">
+        <span aria-hidden="true">💡</span> <strong>Browser tests.</strong> The message also asks for browser tests with a tool called <strong>Playwright</strong>. They open the app and use it like a real person would, clicking buttons and typing notes. They add to the pytest tests you already used. You don’t need to understand them. They just give the AI an extra way to check its work.
+      </div>
+
+      <p><strong>How to try it:</strong> create a new, empty folder, for example <code>daily-notes-plan</code>, and open it in your editor. Don’t use your current <code>daily-notes</code> folder, because the AI would read its notes and mix them with the new plan. Then select <strong>Copy</strong>, paste the message into a <strong>new</strong> AI chat and replace <code>[ENGLISH / FINNISH — choose one]</code> with the language you want. Read the plan the AI shows you. You don’t need to build it.</p>
+      <p><strong>For your own app:</strong> start in a new, empty project folder and use the same message as a template. Replace the description of Daily Notes at the top and the feature list in point 6 with your own app’s features.</p>
     </div>
 
     <div class="section prompt-section">
@@ -1009,9 +1021,10 @@ Use these choices:
 - Flask to run the application
 - SQLite to save notes permanently
 - regular HTML, CSS, and JavaScript for the pages and buttons
-- pytest for the automatic tests
+- pytest for the automated tests
 - Python and Playwright for testing the application in a browser
-- Git and GitHub for saving versions of the project
+- Git for saving versions of the project on my computer, and GitHub only
+  if I choose to use it
 
 Plan the project so that a beginner can review and try it. Use plain language,
 short explanations, and no unnecessary technical detail. Keep the words shown
@@ -1025,20 +1038,17 @@ The plan must include:
    subphase. Update it at the end of every AI session so the next session can
    continue without relying on the previous chat. Only mark a subphase
    complete after I confirm that it works.
-3. The project's saved AI skill or agent instruction file, which tells future
-   AI chats to read progress.md and decisions.md before working; follow the
-   recorded choices;
-   explain things in short, beginner-friendly steps; do the coding for me;
-   ask me to try each change; and ask for my approval before saving to GitHub.
-   Check which AI tool and agent are being used now. Save the skill or
-   instruction file in the format and location supported by that tool so it
-   will be discovered and loaded automatically in future AI sessions. Do not
-   give me a fixed path to follow. If another agent needs a different location,
-   choose and verify the location it supports.
+3. A project guide (instruction file) for AI chats. It tells future chats
+   to read progress.md and decisions.md before working, follow the recorded
+   choices, explain things in short, beginner-friendly steps, do the coding
+   for me, ask me to try each change, and ask for my approval before saving
+   anything to GitHub. Save it in the file and location that the AI tool I'm
+   using now reads automatically in every new chat, and tell me where it is.
 4. A clear project folder and file structure.
 5. Setup instructions for opening and running the application.
 6. A complete implementation plan for the project setup, saving a note,
-   showing saved notes, deleting a note, mobile-friendly styling, and final
+   showing saved notes, deleting a note, mobile-friendly styling, a user
+   guide that explains in plain language how to use every feature, and final
    documentation. You decide how to divide this work into phases and
    subphases. Each subphase must be small enough to complete, test, explain,
    and review in one AI session. If a subphase is too large, split it further.
@@ -1046,30 +1056,32 @@ The plan must include:
    every subphase, state:
    - the exact goal
    - the files likely to change
-   - the module tests to add or update
+   - the pytest tests to add or update
    - how I will try it
    - what must be true before the subphase is considered complete
-7. In every subphase, focused module tests that check the behavior added in
+7. In every subphase, focused pytest tests that check the behavior added in
    that subphase. Include both a successful case and useful failure or edge
    cases.
 8. For every feature, end-to-end browser tests written in Python with
-   Playwright, in addition to the module tests. The browser tests must open the
+   Playwright, in addition to the pytest tests. The browser tests must open the
    running application and use it like a real person, including both the
    successful path and useful failure or edge cases.
 9. A short manual check I can do in the application after each subphase.
 10. A pause after each subphase while I try it and report what happened. The AI
    must not continue to the next subphase until I approve.
-11. A clear verification step and a separate GitHub save step for each
-    completed subphase, after my approval.
+11. After my approval, a clear step to save each completed subphase as a Git
+    version on my computer, and a separate step to send it to GitHub only if
+    I chose to use GitHub.
 
 Keep the phases in the safest order so that later work builds on tested work.
 Do not combine unrelated features into the same phase. Show which phase can be
 the first task for a fresh AI chat and how that chat should use progress.md,
-decisions.md, and the saved project skill.
+decisions.md, and the project guide.
 
 Before creating anything, show me the complete plan and ask me to review it.
-Tell me about any important choice that is missing. After I approve the plan,
-wait for my approval before creating files or saving anything to GitHub.</pre>
+Ask me whether I want to use GitHub, and tell me about any other important
+choice that is missing. After I approve the plan, wait for my approval before
+creating files or saving anything to GitHub.</pre>
         <p class="copy-status" role="status"></p>
       </div>
     </div>
@@ -1114,7 +1126,7 @@ wait for my approval before creating files or saving anything to GitHub.</pre>
       <div class="section prompt-section">
         <div class="prompt-box">
           <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-          <pre>I’m back in the Daily Notes folder. My course slide is [SLIDE TITLE]. Look at what already exists and read any project notes or instructions you find. Tell me how to pick up from what I’ve done, then wait for my next message.</pre>
+          <pre>I’m back in the Daily Notes folder. Look at what already exists and read any project notes or instructions you find. Tell me how to pick up from what I’ve done, then wait for my next message.</pre>
           <p class="copy-status" role="status"></p>
         </div>
       </div>
@@ -1222,7 +1234,7 @@ wait for my approval before creating files or saving anything to GitHub.</pre>
     backButton.disabled = currentIndex === 0;
     nextButton.disabled = remaining > 0 || (finishing && progress.complete);
     nextButton.textContent = 'Next →';
-    if (finishing) nextButton.textContent = progress.complete ? 'Finished' : 'Finish course';
+    if (finishing) nextButton.textContent = progress.complete ? '✓ Course finished' : 'Finish course';
     checklistHint.textContent = remaining === 0 ? '' :
       remaining + (remaining === 1 ? ' item' : ' items') + ' left in checklist';
     completion.hidden = !finishing || !progress.complete;
