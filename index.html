@@ -1114,7 +1114,7 @@ creating files or saving anything to GitHub.</pre>
   </section>
 
   <details id="course-help" class="section deeper-box">
-    <summary>Report a result or get help</summary>
+    <summary>Need help with this step? Ready-made messages for your AI</summary>
     <details>
       <summary>Say what worked</summary>
       <p>Replace the bracketed text with what you actually saw.</p>
@@ -1235,6 +1235,7 @@ creating files or saving anything to GitHub.</pre>
     const percent = Math.min(100, Math.round(currentIndex / (requiredSlideCount - 1) * 100));
     document.getElementById('progress-bar').style.width = percent + '%';
     const isOptional = slide.hasAttribute('data-optional');
+    document.getElementById('course-help').hidden = isOptional || !slide.querySelector('.prompt-box');
     document.getElementById('slide-counter').textContent = isOptional
       ? 'Optional exercise'
       : 'Step ' + (currentIndex + 1) + ' / ' + requiredSlideCount;
