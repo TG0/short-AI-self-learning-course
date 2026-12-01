@@ -369,12 +369,13 @@
       <p>Select <strong>Copy</strong>, paste the message into your AI chat and send it. The AI checks that everything is ready. If something needs to be installed, the AI will ask you first and guide you through it.</p>
       <p>If an approval request is unclear, ask the AI what it does. For Finnish replies, add “Please reply in Finnish.”</p>
     </div>
+    <p class="note-box"><span aria-hidden="true">✋</span> <strong>The AI asks before it acts.</strong> Your <code>daily-notes</code> folder is still empty, so the AI will start creating files and running commands in it. Each time, it shows what it wants to do and asks for your permission. Read the request and select <strong>Allow</strong> (or <strong>Continue</strong>) when it matches the task. If it looks wrong or unclear, select <strong>Skip</strong> or <strong>Deny</strong> and ask the AI to explain. You stay in control of everything that happens in your folder.</p>
 
     <div class="section prompt-section">
       <h2 class="section-label">Send this to your AI</h2>
       <div class="prompt-box">
         <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>I’m building Daily Notes one step at a time. Explain things in simple language.
+        <pre>I’m building Daily Notes one step at a time by following a course with a fixed plan. Explain things in simple language. In this chat, do only what each of my messages asks. Don’t suggest or start later steps or extra features. When a step is done, stop and wait.
 Confirm you’re in my daily-notes folder. If you’re elsewhere, show me how to open it and wait.
 Check that you can write a temporary file there, then remove it. Run checks for Python 3 and Git. Tell me what worked and what’s missing. If something is missing, ask before installing it and guide me step by step. Then wait for my next task.</pre>
         <p class="copy-status" role="status"></p>
@@ -402,6 +403,8 @@ Check that you can write a temporary file there, then remove it. Run checks for 
       <p>Python runs the app. Flask is the tool we’ll use to open it in your browser. The AI sets up a separate place for the tools this project uses.</p>
     </div>
     <p class="note-box"><span aria-hidden="true">💡</span> <strong>What is Python?</strong> Python is a popular programming language. You write instructions as plain text, and Python runs them on your computer. Its code is fairly easy to read, so it’s often the first language people learn. <strong>Flask</strong> is a ready-made add-on package for Python that makes it easy to build small web apps you open in a browser. You don’t need to write Python yourself in this course. The AI writes the code, and you can ask it to explain any part.</p>
+    <p class="note-box"><span aria-hidden="true">🔐</span> <strong>Allow the AI to make the requested changes.</strong> VS Code may ask you to approve actions while the AI works. For actions needed for your request in the <code>daily-notes</code> workspace, select <strong>Allow</strong> or <strong>Allow in this Session</strong>. If a request is unclear or seems unrelated, ask the AI what it will do before approving.</p>
+    <p class="note-box"><span aria-hidden="true">💾</span> When you see a blue <strong>Keep</strong> button above the chat, click it to keep the AI’s proposed changes.</p>
 
     <div class="section prompt-section">
       <h2 class="section-label">Send this to your AI</h2>
@@ -434,13 +437,14 @@ Add rules to keep the Python environment, temporary files, secrets and the app�
       <p>Open the address the AI gives you in a new browser tab. An address starting with <code>http://localhost</code> or <code>http://127.0.0.1</code> points to your own computer. If you need to paste a command, the <strong>terminal</strong> is the window where you run it. In VS Code, open <strong>Terminal → New Terminal</strong>.</p>
       <p>Leave the app running while you try it. Keep the course tab open too in your browser.</p>
     </div>
+    <p class="note-box"><span aria-hidden="true">🔄</span> <strong>Still spinning?</strong> The chat may keep showing a moving animation because the app is still running. That’s fine: the AI isn’t stuck. Try the app, then type your next message in the chat as usual. If you can’t type, select <strong>Stop</strong> in the chat. Then send: “Start the app again in the background and tell me the address.”</p>
 
     <div class="section prompt-section">
       <h2 class="section-label">Send this to your AI</h2>
       <div class="prompt-box">
         <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
         <pre>Build the smallest Flask page for Daily Notes. Show “Hello, Daily Notes!” as its heading. If an app already exists, keep it and help me open it as it is.
-Start it so it is only accessible from my computer, use another port if needed and tell me the exact address to open. If you can’t keep it running, tell me where to paste the command, what to paste and what I should see. Wait for me to try it.</pre>
+Start it so it is only accessible from my computer, use another port if needed and tell me the exact address to open. Keep it running in the background so this chat reply can finish and I can send my next message. If you can’t keep it running, tell me where to paste the command, what to paste and what I should see. End your reply by telling me the app is running and that I can reply here when I’ve tried it.</pre>
         <p class="copy-status" role="status"></p>
       </div>
     </div>
@@ -599,7 +603,9 @@ Check the files you will save. Leave out the Python environment, temporary files
       <div class="prompt-box">
         <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
         <pre>My private Daily Notes repository is [REPOSITORY ADDRESS]. Check that it’s the right project and that it’s empty or already shares this project’s Git history. If there’s a mismatch, stop and explain.
-Connect this project and save the GitHub choice in decisions.md in a local commit. Show me which version and files would be sent. Wait for my approval before pushing to Github. After I approve and it succeeds, tell me what to look for on GitHub.</pre>
+Connect this project and save the GitHub choice in decisions.md in a local commit.
+Use my GitHub noreply email address for Git versions so that GitHub accepts them. Find this address yourself from my GitHub account. Don’t ask me for it. If earlier versions on this computer use another email, update them to the noreply address before sending. Record in decisions.md that this project always uses the GitHub noreply address.
+Show me which version and files would be sent. Wait for my approval before pushing to Github. After I approve and it succeeds, tell me what to look for on GitHub.</pre>
         <p class="copy-status" role="status"></p>
       </div>
     </div>
@@ -641,7 +647,8 @@ Connect this project and save the GitHub choice in decisions.md in a local commi
       <div class="prompt-box">
         <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
         <pre>Save a short project guide. Use .github/copilot-instructions.md for Copilot in VS Code. For another tool, use its project instructions file or PROJECT_GUIDE.md if needed. Tell me where it is.
-Tell future chats to read progress.md and decisions.md before editing, do one step and explain it simply. Add and run relevant pytest tests for new behaviour using temporary data. Ask me to try the result in my browser. Mark work done only after I confirm. Save Git versions locally when I ask. Ask before pushing and use GitHub only if we chose it.</pre>
+Tell future chats to read progress.md and decisions.md before editing, do one step and explain it simply.
+I’m following a course with a fixed step-by-step plan. Do only what my current message asks. Don’t start, suggest or offer later steps, extra features or improvements. When a step is done, stop and wait for my next message. If you think something else is needed, tell me in one sentence and wait for my answer. Add and run relevant pytest tests for new behaviour using temporary data. Ask me to try the result in my browser. Mark work done only after I confirm. Save Git versions locally when I ask. Ask before pushing and use GitHub only if we chose it.</pre>
         <p class="copy-status" role="status"></p>
       </div>
     </div>
@@ -844,7 +851,20 @@ Tell future chats to read progress.md and decisions.md before editing, do one st
     </div>
 
     <div class="section explanation">
-      <p>This time, write your own message to the AI instead of copying one. Your message should answer three questions:</p>
+      <p>Start this feature in a <strong>new chat</strong>, just as you did earlier. In VS Code, choose <strong>New Chat (+)</strong> and use the same Copilot and Agent options. A fresh chat starts without the long history, and your project notes tell it where you are.</p>
+    </div>
+
+    <div class="section prompt-section">
+      <h2 class="section-label">Send this in the new chat first</h2>
+      <div class="prompt-box">
+        <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Read progress.md and decisions.md in the Daily Notes folder. Tell me briefly what works so far and what the next step is. Wait for my next message before editing anything.</pre>
+        <p class="copy-status" role="status"></p>
+      </div>
+    </div>
+
+    <div class="section explanation">
+      <p>Then write your own message to the AI instead of copying one. Your message should answer three questions:</p>
       <ul>
         <li><strong>What</strong> can be deleted? For example, any single saved note.</li>
         <li><strong>Where</strong> is the Delete button? For example, next to each note.</li>
@@ -868,6 +888,7 @@ Tell future chats to read progress.md and decisions.md before editing, do one st
     <div class="section">
       <h2 class="section-label">Done when…</h2>
       <ul class="checklist">
+        <li><input type="checkbox" id="delete-fresh-chat"><label for="delete-fresh-chat">I started a new chat and it described where I left off</label></li>
         <li><input type="checkbox" id="delete-1"><label for="delete-1">I asked for the feature and deleted one test note in my app</label></li>
         <li><input type="checkbox" id="delete-2"><label for="delete-2">The note I chose disappeared and another note stayed visible</label></li>
       </ul>
@@ -951,8 +972,14 @@ Write a short README.md with what the app does, its tools, and exact setup, star
       </div>
     </div>
 
-    <div class="section explanation">
-      <p>After checking the guide, use <strong>Say what worked</strong> below to request the final local version. If you use GitHub, approve the push separately and check that the README appears there.</p>
+    <div class="section prompt-section">
+      <h2 class="section-label">After checking the guide, send this</h2>
+      <div class="prompt-box">
+        <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>I checked the README and it looks good. Save the final version on this computer and tell me its name.
+If we chose GitHub in decisions.md, don’t push yet. Tell me to reply when I want to send the final version to GitHub too. After I ask and the push succeeds, tell me to open my repository on GitHub in my browser and what to look for there, including the README.</pre>
+        <p class="copy-status" role="status"></p>
+      </div>
     </div>
 
     <div class="section">
