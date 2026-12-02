@@ -266,6 +266,15 @@
       text-decoration: underline;
       cursor: pointer;
     }
+    .git-tabs > input { position: absolute; opacity: 0; pointer-events: none; }
+    .git-tabs .tab-labels { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .75rem; }
+    .git-tabs .tab-labels label { padding: .5rem 1rem; border: 2px solid currentColor; border-radius: 8px; cursor: pointer; opacity: .7; }
+    .git-tabs .tab-panel { display: none; }
+    #git-tab-home:checked ~ .tab-labels label[for="git-tab-home"],
+    #git-tab-work:checked ~ .tab-labels label[for="git-tab-work"] { opacity: 1; font-weight: bold; }
+    .git-tabs > input:focus-visible ~ .tab-labels { outline: 3px solid currentColor; outline-offset: 3px; }
+    #git-tab-home:checked ~ .tab-panel-home,
+    #git-tab-work:checked ~ .tab-panel-work { display: block; }
   </style>
 </head>
 <body>
@@ -596,17 +605,41 @@ Check the files you will save. Leave out the Python environment, temporary files
 
     <div class="section explanation">
       <p>To keep your work on your computer, open <strong>Keep my work on this computer</strong> below. If you chose to save your work also to GitHub, replace <code>[REPOSITORY ADDRESS]</code> with the address you copied in previous step. If asked to sign in, enter your password in the official GitHub prompt.</p>
+      <p>Choose the tab that matches where you are working: your own computer and GitHub account, or a work computer and your company’s GitHub.</p>
     </div>
 
     <div class="section prompt-section">
       <h2 class="section-label">Send this if you’re using GitHub</h2>
-      <div class="prompt-box">
-        <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-        <pre>My private Daily Notes repository is [REPOSITORY ADDRESS]. Check that it’s the right project and that it’s empty or already shares this project’s Git history. If there’s a mismatch, stop and explain.
+      <div class="git-tabs">
+        <input type="radio" name="git-setup" id="git-tab-home" checked>
+        <input type="radio" name="git-setup" id="git-tab-work">
+        <div class="tab-labels">
+          <label for="git-tab-home">🏠 My own computer and GitHub account</label>
+          <label for="git-tab-work">🏢 Work computer and company GitHub</label>
+        </div>
+
+        <div class="tab-panel tab-panel-home">
+          <div class="prompt-box">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            <pre>My private Daily Notes repository is [REPOSITORY ADDRESS]. Check that it’s the right project and that it’s empty or already shares this project’s Git history. If there’s a mismatch, stop and explain.
 Connect this project and save the GitHub choice in decisions.md in a local commit.
 Use my GitHub noreply email address for Git versions so that GitHub accepts them. Find this address yourself from my GitHub account. Don’t ask me for it. If earlier versions on this computer use another email, update them to the noreply address before sending. Record in decisions.md that this project always uses the GitHub noreply address.
 Show me which version and files would be sent. Wait for my approval before pushing to Github. After I approve and it succeeds, tell me what to look for on GitHub.</pre>
-        <p class="copy-status" role="status"></p>
+            <p class="copy-status" role="status"></p>
+          </div>
+        </div>
+
+        <div class="tab-panel tab-panel-work">
+          <div class="prompt-box">
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            <pre>I’m on a work computer. My private Daily Notes repository is [REPOSITORY ADDRESS] in my company’s GitHub. Check that it’s the right project and that it’s empty or already shares this project’s Git history. If there’s a mismatch, stop and explain.
+Connect this project and save the GitHub choice in decisions.md in a local commit.
+Keep the Git name and email already configured on this computer; don’t switch to a GitHub noreply address. If Git asks me to sign in, use the browser sign-in and let me finish it there.
+Handle all Git details for me, because Git itself isn’t the topic of this course. Company rules may block pushing directly to the main branch. If that happens, choose a working way yourself, for example push to a new branch and, if needed, open a pull request, and tell me in plain words what I must click, if anything. Record in decisions.md how versions are sent to GitHub in this project.
+Show me which version and files would be sent. Wait for my approval before pushing to Github. After I approve and it succeeds, tell me what to look for on GitHub.</pre>
+            <p class="copy-status" role="status"></p>
+          </div>
+        </div>
       </div>
     </div>
 
